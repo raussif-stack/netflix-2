@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "netflix2-pwa-";
-const CACHE_VERSION = "v1.34.4";
+const CACHE_VERSION = "v1.35.0";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
 const META_CACHE = `${CACHE_PREFIX}meta`;
@@ -43,11 +43,13 @@ const APP_SHELL = [
   "/manifest.webmanifest",
   "/css/global.css",
   "/css/home.css",
+  "/css/intro.css",
   "/css/serie.css",
   "/css/player.css",
   "/js/theme.js",
   "/js/catalogo.js",
   "/js/main.js",
+  "/js/intro.js",
   "/js/serie.js",
   "/js/player.js",
   "/js/pwa.js",

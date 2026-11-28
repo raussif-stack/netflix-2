@@ -540,3 +540,11 @@ A instalação no Chrome Android ainda precisa ser confirmada depois do deploy, 
 - Remove caches legados conhecidos (`Shell 1.28.1`, `pwa Shell v*` e `pwa runtime v*`).
 - Recarrega páginas abertas quando encontra esses caches antigos, para alinhar a interface de atualização.
 - Preserva o cache de metadados da migração e os dados locais armazenados pela aplicação.
+
+
+## v1.35.0 — Abertura cinematográfica
+- Adicionada abertura animada na tela inicial, com feixes de luz vermelha, brilho e transição suave.
+- Reutilizada a marca textual já existente no cabeçalho: NETFLIX vermelho e 2% branco.
+- Animação em CSS, sem vídeo externo ou dependência de áudio; funciona também no PWA após atualização do cache.
+- Respeita a preferência do sistema por movimento reduzido.
+- Mantidas as regras de migração e atualização do Service Worker da v1.34.4; cache atualizado para v1.35.0.
