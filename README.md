@@ -1,3 +1,17 @@
+# NETFLIX 2% — v1.35.1
+
+## Correções e melhorias da abertura cinematográfica
+
+- Corrigida a condição de movimento reduzido: a abertura não é mais removida; ela apresenta a marca de forma estática e breve.
+- Inicialização protegida por `DOMContentLoaded`, evitando depender da ordem de execução do script.
+- Letras de NETFLIX entram individualmente da esquerda para a direita, seguidas pelo símbolo 2%.
+- Reforçados os efeitos de brilho vermelho, sombras luminosas em camadas, blur de entrada, reflexo e passagem de luz.
+- A abertura pode ser dispensada com clique ou tecla Esc.
+- Atualizado o cache do Service Worker para `v1.35.1`.
+- Mantidos os ícones e caminhos do manifesto presentes no pacote-base; nenhuma funcionalidade do catálogo foi removida.
+
+---
+
 # NETFLIX 2% — v1.34.4
 
 ## Correção de compatibilidade do PWA
