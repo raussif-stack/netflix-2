@@ -16,6 +16,7 @@
   <script src="../js/pwa.js" defer></script>
   <script src="https://www.youtube.com/iframe_api" async></script>
   <script src="../js/catalogo.js" defer></script>
+  <script src="../js/cinematic-audio.js" defer></script>
   <script src="../js/player.js" defer></script>
 </head>
 <body class="player-page">
@@ -44,6 +45,15 @@
           <h2>ESTE EPISÓDIO ESTARÁ DISPONÍVEL EM BREVE</h2>
           <p>O vídeo ainda não foi cadastrado. Quando você adicionar o ID do YouTube no catálogo, ele aparecerá aqui.</p>
           <button class="player-retry" id="retryVideo" type="button" hidden>TENTAR NOVAMENTE</button>
+        </div>
+        <div class="episode-cinematic" id="episodeCinematic" aria-hidden="true" hidden>
+          <div class="episode-cinematic-atmosphere"></div>
+          <div class="episode-cinematic-ribbons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="episode-cinematic-mark" aria-label="2%">
+            <span class="mark-two">2</span><span class="mark-percent">%</span>
+          </div>
+          <div class="episode-cinematic-present">A NETFLIX 2% APRESENTA</div>
+          <div class="episode-cinematic-flare"></div>
         </div>
         <div class="episode-ended" id="episodeEnded" role="dialog" aria-modal="true" aria-labelledby="episodeEndedTitle" hidden>
           <div class="episode-ended-card">

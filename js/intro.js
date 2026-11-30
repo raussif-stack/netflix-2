@@ -7,6 +7,7 @@
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     document.body.classList.add("intro-active");
+    window.Netflix2CinematicAudio?.play("main");
 
     if (reduzirMovimento) {
       intro.classList.add("intro-reduced-motion");

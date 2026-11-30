@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "netflix2-pwa-";
-const CACHE_VERSION = "v1.35.1";
+const CACHE_VERSION = "v1.36.0";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
 const META_CACHE = `${CACHE_PREFIX}meta`;
@@ -50,6 +50,7 @@ const APP_SHELL = [
   "/js/catalogo.js",
   "/js/main.js",
   "/js/intro.js",
+  "/js/cinematic-audio.js",
   "/js/serie.js",
   "/js/player.js",
   "/js/pwa.js",

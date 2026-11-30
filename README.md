@@ -1,3 +1,23 @@
+# NETFLIX 2% — v1.36.0 BETA
+
+## Aberturas cinematográficas e assinatura dos episódios
+- Refinada a intro principal com aparência 3D, sombras em camadas e brilho vermelho/branco, mantendo a logo NETFLIX 2% e a animação existente.
+- Adicionado áudio original sintetizado pela Web Audio API, sem arquivos de áudio externos e sem controles de som na interface.
+- Antes de cada episódio disponível, o player apresenta o símbolo 2% em uma animação de formação por luz, seguida pela frase **A NETFLIX 2% APRESENTA**.
+- Cada parte da abertura dos episódios dura aproximadamente 5 segundos, com fades de aproximadamente 0,75 segundo entre as etapas e antes do vídeo.
+- Ao terminar um episódio, uma assinatura de encerramento do símbolo 2% é exibida antes da tela de próximo episódio/replay.
+- O vídeo é preparado em estado pausado durante a abertura para evitar que o áudio do episódio toque por baixo da animação.
+- A abertura respeita `prefers-reduced-motion`, usando uma versão abreviada.
+- O áudio é gerado localmente no navegador. Navegadores podem bloquear reprodução sonora automática até uma interação do usuário; nesse caso, as animações e a reprodução continuam sem o efeito sonoro.
+- Service Worker atualizado para `v1.36.0` e inclui `js/cinematic-audio.js` no núcleo do aplicativo.
+
+## Observações de validação
+- A atualização foi aplicada sobre o pacote v1.35.1 fornecido nesta conversa.
+- A validação estática e a integridade do ZIP devem ser conferidas antes de publicar.
+- A reprodução do YouTube, a política de autoplay e o comportamento em Android/desktop precisam ser confirmados em testes reais após a publicação.
+
+---
+
 # NETFLIX 2% — v1.35.1
 
 ## Correções e melhorias da abertura cinematográfica

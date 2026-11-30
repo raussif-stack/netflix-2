@@ -58,7 +58,13 @@ const botaoFullscreen = document.querySelector("#playerFullscreen");
 const autoNextToggle = document.querySelector("#autoNextToggle");
 const autoNextState = document.querySelector("#autoNextState");
 const CHAVE_REPRODUCAO_AUTOMATICA = "netflix2-auto-next-v1";
+const overlayCinematicaEpisodio = document.querySelector("#episodeCinematic");
 let timerInterfacePlayer = null;
+let timerIntroCinematica = null;
+let tokenIntroCinematica = 0;
+let introCinematicaConcluida = false;
+let inicioAutoplayAposIntro = false;
+let encerramentoCinematicoAtivo = false;
 let arrastandoSeek = false;
 
 function urlDoEpisodio(item, iniciarAutomaticamente = false) {
@@ -101,6 +107,8 @@ function mostrarIndisponivel(mensagem, detalhe = "Verifique se o vídeo existe e
   atualizarStatus("");
 }
 function tratarErroYoutube(codigo) {
+  ocultarIntroCinematica();
+  introCinematicaConcluida = true;
   definirControlesAtivos(false);
   pararInterfacePlayer();
   const erros = {
@@ -222,12 +230,80 @@ function buscarNoVideo(delta) {
   youtubePlayer.seekTo(Math.max(0, Math.min(duracao || Infinity, atual + delta)), true);
   atualizarInterfacePlayer();
 }
+function limparTimerIntroCinematica() {
+  if (timerIntroCinematica) window.clearTimeout(timerIntroCinematica);
+  timerIntroCinematica = null;
+}
+function ocultarIntroCinematica() {
+  limparTimerIntroCinematica();
+  if (!overlayCinematicaEpisodio) return;
+  overlayCinematicaEpisodio.hidden = true;
+  overlayCinematicaEpisodio.className = "episode-cinematic";
+}
+function executarIntroEpisodio(callback) {
+  if (!overlayCinematicaEpisodio) { callback?.(); return; }
+  limparTimerIntroCinematica();
+  const token = ++tokenIntroCinematica;
+  introCinematicaConcluida = false;
+  overlayCinematicaEpisodio.hidden = false;
+  overlayCinematicaEpisodio.className = "episode-cinematic is-opening";
+  window.Netflix2CinematicAudio?.play("episode-open");
+  const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const formacao = reduzir ? 650 : 5000;
+  const transicao = reduzir ? 180 : 750;
+  const apresentacao = reduzir ? 700 : 5000;
+  const saida = reduzir ? 180 : 750;
+  timerIntroCinematica = window.setTimeout(() => {
+    if (token !== tokenIntroCinematica) return;
+    overlayCinematicaEpisodio.className = "episode-cinematic is-presenting";
+    timerIntroCinematica = window.setTimeout(() => {
+      if (token !== tokenIntroCinematica) return;
+      overlayCinematicaEpisodio.className = "episode-cinematic is-transitioning";
+      timerIntroCinematica = window.setTimeout(() => {
+        if (token !== tokenIntroCinematica) return;
+        ocultarIntroCinematica();
+        introCinematicaConcluida = true;
+        callback?.();
+      }, saida);
+    }, apresentacao);
+  }, formacao + transicao);
+}
+function executarEncerramentoEpisodio(callback) {
+  if (!overlayCinematicaEpisodio) { callback?.(); return; }
+  limparTimerIntroCinematica();
+  ++tokenIntroCinematica;
+  overlayCinematicaEpisodio.hidden = false;
+  overlayCinematicaEpisodio.className = "episode-cinematic is-ending";
+  window.Netflix2CinematicAudio?.play("episode-close");
+  const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  timerIntroCinematica = window.setTimeout(() => {
+    ocultarIntroCinematica();
+    callback?.();
+  }, reduzir ? 550 : 4600);
+}
+function iniciarReproducaoAposIntro() {
+  if (!youtubePlayer || !introCinematicaConcluida) return;
+  const item = { temporada: temporadaAtualRef, episodio: episodioAtualRef };
+  const progresso = obterProgresso(item);
+  if (progresso && progresso.status !== "completed" && Number(progresso.currentTime) >= 10) {
+    if (inicioAutoplayAposIntro) {
+      youtubePlayer.seekTo(Number(progresso.currentTime), true);
+      esconderPainelRetomada();
+      youtubePlayer.playVideo();
+    } else {
+      oferecerRetomada(Number(progresso.currentTime), false);
+    }
+  } else {
+    esconderPainelRetomada();
+    youtubePlayer.playVideo();
+  }
+}
 function aoPlayerFicarPronto() {
   ocultarCarregamento();
   frame.classList.remove("is-unavailable");
   atualizarStatus("");
   iniciarInterfacePlayer();
-  prepararRetomadaInicial();
+  if (introCinematicaConcluida) iniciarReproducaoAposIntro();
 }
 function aoMudarEstado(evento) {
   if (!window.YT || !window.YT.PlayerState) return;
@@ -237,7 +313,13 @@ function aoMudarEstado(evento) {
       atualizarInterfacePlayer();
       marcarEpisodioConcluido();
       esconderPainelRetomada();
-      mostrarTelaEncerramento();
+      if (!encerramentoCinematicoAtivo) {
+        encerramentoCinematicoAtivo = true;
+        executarEncerramentoEpisodio(() => {
+          encerramentoCinematicoAtivo = false;
+          mostrarTelaEncerramento();
+        });
+      }
       break;
     case window.YT.PlayerState.PLAYING:
       atualizarInterfacePlayer();
@@ -516,8 +598,8 @@ function carregarMidiaDoEpisodio(autoplay = true) {
     iframeDoEpisodio.title = `${serie.titulo} — ${episodioAtualRef.titulo}`;
     const progressoSalvo = obterProgresso({ temporada: temporadaAtualRef, episodio: episodioAtualRef });
     const retomarEm = progressoSalvo && progressoSalvo.status !== "completed" ? Math.max(0, Number(progressoSalvo.currentTime) || 0) : 0;
-    youtubePlayer.loadVideoById({ videoId, startSeconds: retomarEm >= 10 ? retomarEm : 0, suggestedQuality: "large" });
-    if (autoplay) youtubePlayer.playVideo();
+    youtubePlayer.cueVideoById({ videoId, startSeconds: retomarEm >= 10 ? retomarEm : 0, suggestedQuality: "large" });
+    inicioAutoplayAposIntro = Boolean(autoplay);
   } else {
     if (youtubePlayer && typeof youtubePlayer.destroy === "function") youtubePlayer.destroy();
     youtubePlayer = null;
@@ -540,7 +622,16 @@ function atualizarEpisodioNaPagina(item, autoplay = true, atualizarUrl = true) {
   pararMonitoramentoProgresso();
   salvarHistorico(item);
   if (atualizarUrl) atualizarEndereco(item, autoplay);
-  carregarMidiaDoEpisodio(autoplay);
+  inicioAutoplayAposIntro = Boolean(autoplay);
+  introCinematicaConcluida = false;
+  encerramentoCinematicoAtivo = false;
+  carregarMidiaDoEpisodio(false);
+  if (obterIdYoutube(episodioAtualRef.youtubeId)) {
+    executarIntroEpisodio(() => iniciarReproducaoAposIntro());
+  } else {
+    ocultarIntroCinematica();
+    introCinematicaConcluida = true;
+  }
 }
 function avancarParaIndice(indice, autoplay = true) {
   if (indice < 0 || indice >= episodiosOrdenados.length) return;
