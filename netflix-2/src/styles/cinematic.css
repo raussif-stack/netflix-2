@@ -223,3 +223,49 @@ body {
   .page-enter { animation: none; }
   .episode-row:hover, .collection-card:hover { transform: none; }
 }
+
+@property --neon-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes neon-travel {
+  to { --neon-angle: 360deg; }
+}
+.neon-border { position: relative; }
+.neon-border::before, .neon-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--neon-angle),
+    transparent 0deg 205deg,
+    rgba(255, 49, 82, .12) 225deg,
+    #ff365c 252deg,
+    #ff9aaf 263deg,
+    #ff365c 276deg,
+    transparent 302deg 319deg,
+    #43d9ef 332deg,
+    rgba(67, 217, 239, .12) 347deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: neon-travel 7s linear infinite;
+  animation-play-state: paused;
+}
+.neon-border::before { z-index: 3; padding: 2px; filter: blur(4px); opacity: .65; }
+.neon-border[data-neon-active='true']::before, .neon-border[data-neon-active='true']::after { animation-play-state: running; }
+.stage-frame.neon-border::before, .stage-frame.neon-border::after { animation-duration: 8s; }
+.stage-frame.neon-border::after { padding: 2px; }
+.series-card.neon-border::after { opacity: .78; }
+.series-grid > .neon-border:nth-child(2n)::before, .series-grid > .neon-border:nth-child(2n)::after { animation-delay: -2s; }
+.series-grid > .neon-border:nth-child(3n)::before, .series-grid > .neon-border:nth-child(3n)::after { animation-delay: -4s; }
+.series-card.neon-border:hover::after, .series-card.neon-border:focus-within::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .neon-border::before, .neon-border::after { animation: none; --neon-angle: 35deg; }
+}

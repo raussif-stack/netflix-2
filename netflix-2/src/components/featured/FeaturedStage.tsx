@@ -4,11 +4,13 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { StudioIcon } from '@/components/common/StudioIcon'
 import { assetUrl } from '@/services/catalog/repository'
 import type { Series } from '@/types/domain'
+import { useNeonBorder } from '@/components/common/useNeonBorder'
 
 export function FeaturedStage({ series }: { series: Series[] }) {
   const preferred = series.findIndex(s => s.featured)
   const [selected, setSelected] = useState<string | null>(null)
   const reduced = useReducedMotion()
+  const neon = useNeonBorder<HTMLDivElement>()
   const index = Math.max(0, selected ? series.findIndex(s => s.id === selected) : preferred)
   const item = series[index] || series[0]
   if (!item) return null
@@ -17,7 +19,7 @@ export function FeaturedStage({ series }: { series: Series[] }) {
     setSelected(series[(index + direction + series.length) % series.length].id)
   }
   return <section className="featured-stage" aria-label="Séries em destaque">
-    <motion.div className="stage-frame" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }}
+    <motion.div ref={neon.ref} className="stage-frame neon-border" data-neon-active={neon.visible} initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : .65, ease: [.22, 1, .36, 1] }}>
       <AnimatePresence initial={false}>
         <motion.div className="stage-art" key={item.id}
