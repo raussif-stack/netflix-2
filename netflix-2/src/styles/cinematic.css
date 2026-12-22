@@ -191,6 +191,19 @@ body {
 }
 .button, .icon-button, .header-actions a { transition: background .2s, border-color .2s, color .2s, transform .2s var(--ease-cinema); }
 .site-footer { border-color: var(--edge); }
+.back-to-top {
+  position: fixed; z-index: 6;
+  right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom));
+  width: 3rem; height: 3rem; display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, var(--border)); border-radius: 50%;
+  background: var(--surface); color: var(--accent); cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,0,0,.22), 0 0 13px color-mix(in srgb, var(--accent) 22%, transparent);
+  animation: back-to-top-in .25s var(--ease-cinema) both;
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.back-to-top:hover { background: var(--accent-solid); color: #fff; }
+@keyframes back-to-top-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .back-to-top { animation: none; transition: none; } }
 @media (max-width: 800px) {
   .stage-content { width: 58%; padding: 2rem; }
   .stage-shade { background: linear-gradient(90deg, #101018 0%, rgba(16,16,24,.95) 28%, rgba(16,16,24,.7) 48%, transparent 90%), linear-gradient(0deg, rgba(8,8,15,.6), transparent 30%); }

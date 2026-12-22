@@ -1,5 +1,18 @@
 import { test, expect } from '@playwright/test'
 
+test('botão de voltar ao topo aparece após rolagem', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/serie/vida-2')
+  const button = page.getByRole('button', { name: 'Voltar ao topo' })
+  await expect(page.getByRole('heading', { name: 'A VIDA 2%' })).toBeVisible()
+  await expect(button).toHaveCount(0)
+  await page.evaluate(() => window.scrollTo(0, 700))
+  await expect(button).toBeVisible()
+  await button.click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(button).toHaveCount(0)
+})
+
 test('seleção do destaque atualiza a série e o link', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Destacar A VOZ DOS 2%' }).click()

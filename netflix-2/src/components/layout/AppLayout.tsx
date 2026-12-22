@@ -1,5 +1,6 @@
 import { PageMetadata } from '@/components/layout/PageMetadata'
 import { PwaUpdate } from '@/components/layout/PwaUpdate'
+import { BackToTop } from '@/components/layout/BackToTop'
 import type { ReactNode, FormEvent } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { useTheme } from '@/app/providers/ThemeProvider'
@@ -42,5 +43,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
     {error && <div className="notice" role="alert">{error} <button onClick={dismissError}>Fechar</button></div>}
     <PageMetadata /><PwaUpdate /><main id="conteudo" key={location.pathname} className="page-enter">{children}</main>
     <footer className="site-footer"><Link className="brand" to="/">NETFLIX <span>2%</span></Link><span>Plataforma de séries e episódios</span></footer>
+    <BackToTop />
   </>
 }
