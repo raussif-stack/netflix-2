@@ -30,6 +30,9 @@ npm run preview
 3. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` com os valores públicos do projeto.
 4. Configure as URLs permitidas do Auth para o endereço local e de produção, incluindo `/perfil` e `/redefinir-senha`.
 5. Para autorizar um administrador, insira o UUID do usuário em `public.user_roles` com a função `admin` por uma conexão administrativa ao banco. Usuários comuns não possuem permissão de escrita nessa tabela.
+6. Para habilitar fotos de perfil do dispositivo, aplique `supabase/migrations/002_private_avatars.sql` depois da migração inicial. Ela cria o bucket privado `avatars` e as políticas de acesso por usuário. A interface aceita JPG, PNG e WebP de até 5 MB e gera uma prévia antes de salvar.
+
+Os links de fotos privadas são temporários. O aplicativo guarda o caminho do arquivo e solicita um novo link ao abrir o perfil. Fotos antigas cadastradas por URL continuam disponíveis.
 
 Nunca coloque chaves secretas ou service_role em variáveis VITE. As políticas RLS protegem os dados pessoais e validam a escrita administrativa no banco.
 

@@ -6,14 +6,14 @@
 |---|---|---|
 | 1–2. Auditoria e arquitetura | Concluídas | Inspeção da origem e planejamento aprovado |
 | 3. Fundação | Validada localmente | TypeScript e build Vite |
-| 4. Catálogo | Validado localmente | 4 séries, 4 temporadas, 258 episódios, 257 IDs únicos |
+| 4. Catálogo | Migrado e conferido | 4 séries, 4 temporadas, 258 episódios, 257 IDs únicos; leitura pública no Supabase |
 | 5. Interface | Validada localmente | Navegação, busca, filtros, temas e favoritos |
 | 6. Séries e player | Validação parcial | Rotas, indisponibilidade e eventos de progresso com API simulada |
 | 7. Animações | Validada visualmente | Motion, GSAP, tema reduzido e capturas desktop e celular |
-| 8. Contas e dados | Implementação local validada | Testes de formulários com cliente simulado e RLS em PostgreSQL local |
+| 8. Contas e dados | Implementados | Usuário confirmou cadastro, recuperação e envio de foto; RLS testado localmente |
 | 9. Administração | Validação parcial | RLS local para usuário comum e administrador |
 | 10. PWA | Validada localmente | Abertura de rota offline em Chromium |
-| 11. Auditoria | Local concluída | Build, testes unitários, banco e navegador |
+| 11. Auditoria | Concluída no ambiente disponível | Build, 14 testes unitários, banco e 8 testes de navegador aprovados |
 
 ## Verificações
 
@@ -25,7 +25,15 @@
 
 ## Pendências de ambiente
 
-É necessário configurar um projeto Supabase e suas URLs de autenticação para validar cadastro por e-mail, recuperação de senha, sincronização entre dispositivos e administração com sessões reais. As políticas devem ser verificadas também no Supabase de destino.
+O projeto Supabase foi conectado. A migração e o catálogo foram aplicados no banco de destino. A API pública confirmou 4 séries, 4 temporadas e 258 episódios. As 10 tabelas estão com RLS habilitado. Os redirecionamentos locais `/perfil` e `/redefinir-senha` em `http://localhost:5173` foram adicionados e conferidos no Auth.
+
+O usuário confirmou que cadastro, recuperação de senha e envio de foto funcionaram. A seleção de fotos do dispositivo inclui prévia e armazenamento privado. A migração `002_private_avatars.sql` foi aplicada ao Supabase. A consulta confirmou o bucket privado, o limite de 5 MB e as três políticas de acesso.
+
+O painel administrativo também permite excluir temporadas e episódios com confirmação. Operações administrativas com uma sessão autorizada ainda não foram testadas no Supabase real.
+
+Na auditoria final foram corrigidos o carregamento de dados entre sessões, a tentativa de recarregar a API do YouTube e o retorno de miniaturas indisponíveis. Os testes locais de RLS cobrem isolamento de favoritos, histórico, progresso, perfil, preferências e fotos.
+
+Sincronização entre dispositivos e administração com sessões reais permanecem pendentes de verificação. As políticas foram exercitadas em PostgreSQL local com usuários simulados. URLs de produção deverão ser configuradas quando houver um domínio de publicação.
 
 A reprodução real depende da disponibilidade e da permissão de incorporação de cada vídeo no YouTube. Os testes automatizados usam eventos simulados da API do player. O episódio 245 de A VIDA 2% permanece sem vídeo cadastrado.
 

@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '@/app/providers/AuthProvider'
 import { useCatalog } from '@/app/providers/CatalogProvider'
-import { saveRecord, deleteSeries } from '@/services/supabase/admin'
+import { saveRecord, deleteRecord } from '@/services/supabase/admin'
 import { episodeId } from '@/types/domain'
 
 export default function Admin() {
@@ -38,7 +38,7 @@ export default function Admin() {
       const number = ep?.number || Number(text('number'))
       const video = text('youtube')
       if (video && !/^[A-Za-z0-9_-]{11}$/.test(video)) { setMessage('O ID do YouTube deve ter 11 caracteres.'); return }
-      record = { id: ep?.id || episodeId(s.id, t.number, number), season_id: t.id, number, title: 'Episódio ' + String(number).padStart(3,'0'), custom_title: text('title') || null, description: text('description'), duration_text: text('duration') || null, youtube_id: video || null }
+      record = { id: ep?.id || episodeId(s.id, t.number, number), season_id: t.id, number, title: ep?.title || 'Episódio ' + String(number).padStart(3,'0'), custom_title: text('title') || null, description: text('description'), duration_text: text('duration') || null, youtube_id: video || null }
     } else { setMessage('Selecione a série e a temporada necessárias.'); return }
     setBusy(true); setMessage('')
     try { await saveRecord(table, record); setMessage('Alterações salvas.'); reload() }
@@ -46,9 +46,17 @@ export default function Admin() {
     finally { setBusy(false) }
   }
   async function remove() {
-    if (!s || !window.confirm('Excluir esta série e todos os seus episódios e registros associados?')) return
+    const target = mode === 'series' ? s : mode === 'seasons' ? t : ep
+    if (!target) return
+    const label = mode === 'series' ? 'a série e seus episódios' : mode === 'seasons' ? 'a temporada e seus episódios' : 'o episódio'
+    if (!window.confirm('Excluir ' + label + ' e os registros associados? Esta ação é permanente.')) return
     setBusy(true)
-    try { await deleteSeries(s.id); setSeriesId(''); setSeasonId(''); setEpisode(''); setMessage('Série excluída.'); reload() }
+    try {
+      await deleteRecord(mode, target.id)
+      if (mode === 'series') setSeriesId('')
+      if (mode !== 'episodes') setSeasonId('')
+      setEpisode(''); setMessage('Registro excluído.'); reload()
+    }
     catch (err) { setMessage(err instanceof Error ? err.message : 'Falha ao excluir.') }
     finally { setBusy(false) }
   }
@@ -85,7 +93,10 @@ export default function Admin() {
       </>}
       {(mode === 'series' || (mode === 'seasons' && s) || (mode === 'episodes' && t)) && <button className="button primary" disabled={busy}>Salvar</button>}
     </form>
-    {mode === 'series' && s && <button className="button danger" disabled={busy} onClick={() => void remove()}>Excluir série</button>}
+    {((mode === 'series' && s) || (mode === 'seasons' && t) || (mode === 'episodes' && ep)) &&
+      <button className="button danger" disabled={busy} onClick={() => void remove()}>
+        Excluir {mode === 'series' ? 'série' : mode === 'seasons' ? 'temporada' : 'episódio'}
+      </button>}
     {message && <p role="status" className="notice">{message}</p>}
   </section>
 }

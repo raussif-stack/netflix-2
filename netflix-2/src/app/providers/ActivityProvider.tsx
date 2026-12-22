@@ -7,7 +7,7 @@ import type { Activity, Preferences, Progress } from '@/types/domain'
 
 const storageKey = 'netflix2-activity-v2'
 function defaults(): Activity {
-  const theme = 'dark'
+  const theme = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
   return { favorites: [], episodeFavorites: [], history: [], progress: {}, preferences: { theme, autoplay: false } }
 }
 function readLocal(): Activity {
@@ -37,6 +37,7 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
   const [activity, setActivity] = useState<Activity>(readLocal)
   const current = useRef(activity)
   const [ready, setReady] = useState(false)
+  const [owner, setOwner] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const userId = user?.id
   const queue = useRef(Promise.resolve())
@@ -45,10 +46,10 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
     if (loading) return
     let active = true
     setReady(false); setError(null)
-    if (!userId) { replace(readLocal()); setReady(true); return }
+    if (!userId) { replace(readLocal()); setOwner(null); setReady(true); return }
     replace(defaults())
     void remote.loadActivity(userId, defaults().preferences).then(data => {
-      if (active) { replace(data); setReady(true) }
+      if (active) { replace(data); setOwner(userId); setReady(true) }
     }).catch(() => {
       if (active) setError('Não foi possível carregar seus dados. Saia e entre novamente para tentar outra vez.')
     })
@@ -90,7 +91,8 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
   function clearHistory() {
     update({ ...current.current, history: [] }, uid => remote.clearRemoteHistory(uid))
   }
-  return <ActivityContext.Provider value={{ activity, ready, error, dismissError: () => setError(null),
+  const visible = ready && !loading && owner === (userId || null)
+  return <ActivityContext.Provider value={{ activity: visible ? activity : defaults(), ready: visible, error, dismissError: () => setError(null),
     toggleFavorite, toggleEpisodeFavorite, setPreferences, recordVisit, recordProgress, clearHistory }}>{children}</ActivityContext.Provider>
 }
 export function useActivity() {

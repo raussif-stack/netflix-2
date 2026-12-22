@@ -9,7 +9,12 @@ export function EpisodeRow({ episode, seriesId, fallback }: { episode: Episode; 
   const label = 'Episódio ' + String(episode.number).padStart(3, '0')
   const image = episode.youtubeId ? 'https://i.ytimg.com/vi/' + episode.youtubeId + '/hqdefault.jpg' : assetUrl(fallback)
   return <article className="episode-row">
-    <img loading="lazy" src={image} alt="" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = assetUrl(fallback) }} />
+    <img loading="lazy" src={image} alt="" onError={e => {
+      if (!e.currentTarget.dataset.fallback && episode.youtubeId) {
+        e.currentTarget.dataset.fallback = '1'
+        e.currentTarget.src = assetUrl(fallback)
+      }
+    }} />
     <div><p className="eyebrow">{label} {episode.durationText && ' · ' + episode.durationText}</p>
       <h3>{episode.customTitle || episode.title}</h3>
       {episode.description && <p>{episode.description}</p>}

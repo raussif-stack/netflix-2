@@ -20,7 +20,11 @@ export function loadYouTube(): Promise<YouTubeAPI> {
   if (window.YT?.Player) return Promise.resolve(window.YT)
   if (pending) return pending
   pending = new Promise<YouTubeAPI>((resolve, reject) => {
-    const timeout = window.setTimeout(() => { pending = undefined; reject(new Error('Tempo esgotado ao carregar o YouTube.')) }, 20000)
+    const timeout = window.setTimeout(() => {
+      document.querySelector('script[data-youtube-api]')?.remove()
+      pending = undefined
+      reject(new Error('Tempo esgotado ao carregar o YouTube.'))
+    }, 20000)
     window.onYouTubeIframeAPIReady = () => {
       window.clearTimeout(timeout)
       if (window.YT?.Player) resolve(window.YT)

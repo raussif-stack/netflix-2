@@ -33,8 +33,9 @@ function offlineShell(): Plugin {
     },
   }
 }
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  build: { outDir: mode === 'e2e' ? '.e2e-dist' : 'dist' },
   cacheDir: ".vite-cache/" + process.pid,
   plugins: [react(), offlineShell()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-})
+}))

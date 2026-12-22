@@ -15,6 +15,9 @@ export async function saveRecord(table: Table, record: Record<string, unknown>) 
   }
 }
 export async function deleteSeries(id: string) {
-  const { error } = await db().from('series').delete().eq('id', id)
+  await deleteRecord('series', id)
+}
+export async function deleteRecord(table: Table, id: string) {
+  const { error } = await db().from(table).delete().eq('id', id)
   if (error) throw new Error(error.message)
 }

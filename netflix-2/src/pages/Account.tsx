@@ -4,26 +4,38 @@ import { Link, useNavigate } from 'react-router'
 import { useAuth } from '@/app/providers/AuthProvider'
 import { supabase } from '@/services/supabase/client'
 import { getProfile, saveProfile } from '@/services/supabase/activity'
+import { removeAvatar, signedAvatar, uploadAvatar } from '@/services/supabase/avatars'
+import { AvatarPicker } from '@/components/common/AvatarPicker'
 
 type Mode = 'login' | 'register' | 'recover' | 'reset' | 'profile'
 const titles: Record<Mode, string> = { login: 'Entrar', register: 'Criar conta', recover: 'Recuperar senha', reset: 'Definir nova senha', profile: 'Meu perfil' }
 export default function Account({ mode }: { mode: Mode }) {
   const { user, loading } = useAuth()
+  const userId = user?.id
   const navigate = useNavigate()
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [name, setName] = useState('')
-  const [avatar, setAvatar] = useState('')
+  const [avatar, setAvatar] = useState<string | null>(null)
+  const [avatarPath, setAvatarPath] = useState<string | null>(null)
+  const [avatarFile, setAvatarFile] = useState<File | null>(null)
+  const [avatarRemoved, setAvatarRemoved] = useState(false)
   useEffect(() => {
     setMessage('')
-    if (mode === 'profile' && user && supabase) {
+    if (mode === 'profile' && userId && supabase) {
       let active = true
-      void getProfile(user.id).then(p => {
-        if (active) { setName(p?.display_name || ''); setAvatar(p?.avatar_url || '') }
+      void getProfile(userId).then(async p => {
+        if (!active) return
+        setName(p?.display_name || ''); setAvatarPath(p?.avatar_path || null)
+        setAvatarFile(null); setAvatarRemoved(false)
+        if (p?.avatar_path) {
+          const url = await signedAvatar(p.avatar_path)
+          if (active) setAvatar(url)
+        } else setAvatar(p?.avatar_url && /^https:\/\//i.test(p.avatar_url) ? p.avatar_url : null)
       }).catch(() => { if (active) setMessage('Não foi possível carregar o perfil.') })
       return () => { active = false }
     }
-  }, [mode, user])
+  }, [mode, userId])
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!supabase) return
@@ -50,8 +62,24 @@ export default function Account({ mode }: { mode: Mode }) {
         if (error) throw error
         setMessage('Senha atualizada.')
       } else if (user) {
-        if (avatar && !/^https:\/\//i.test(avatar)) { setMessage('Use uma URL HTTPS para o avatar.'); return }
-        await saveProfile({ id: user.id, display_name: name.trim() || null, avatar_url: avatar.trim() || null })
+        let uploaded: string | null = null
+        try {
+          if (avatarFile) uploaded = await uploadAvatar(user.id, avatarFile)
+          await saveProfile({
+            id: user.id, display_name: name.trim() || null,
+            avatar_url: uploaded || avatarRemoved ? null : avatarPath ? null : avatar,
+            ...(uploaded || avatarRemoved ? { avatar_path: uploaded } : avatarPath ? { avatar_path: avatarPath } : {}),
+          })
+        } catch (err) {
+          if (uploaded) await removeAvatar(user.id, uploaded).catch(() => {})
+          throw err
+        }
+        if ((uploaded || avatarRemoved) && avatarPath) await removeAvatar(user.id, avatarPath).catch(() => {})
+        if (uploaded) {
+          setAvatarPath(uploaded)
+          try { setAvatar(await signedAvatar(uploaded)) } catch { setAvatar(null) }
+        } else if (avatarRemoved) { setAvatar(null); setAvatarPath(null) }
+        setAvatarFile(null); setAvatarRemoved(false)
         setMessage('Perfil salvo.')
       }
     } catch (error) {
@@ -74,7 +102,9 @@ export default function Account({ mode }: { mode: Mode }) {
       {mode === 'profile' && <>
         <p className="muted">{user?.email}</p>
         <label>Nome de exibição<input value={name} maxLength={80} onChange={e => setName(e.target.value)} /></label>
-        <label>URL do avatar<input type="url" value={avatar} onChange={e => setAvatar(e.target.value)} /></label>
+        <AvatarPicker existing={avatar} file={avatarFile} removed={avatarRemoved}
+          onChange={file => { setAvatarFile(file); setAvatarRemoved(false) }}
+          onRemove={() => { setAvatarFile(null); setAvatarRemoved(true) }} />
       </>}
       <button className="button primary" disabled={busy}>{busy ? 'Aguarde…' : mode === 'profile' || mode === 'reset' ? 'Salvar' : titles[mode]}</button>
     </form>

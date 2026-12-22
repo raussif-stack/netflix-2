@@ -14,7 +14,7 @@ export interface Series {
   banner: string; poster: string; posterFallback: string | null
   featured: boolean; seasons: Season[]
 }
-export interface Profile { id: string; display_name: string | null; avatar_url: string | null }
+export interface Profile { id: string; display_name: string | null; avatar_url: string | null; avatar_path?: string | null }
 export interface Progress { episodeId: string; seconds: number; duration: number; completed: boolean; updatedAt: string }
 export interface HistoryEntry { episodeId: string; lastAccessed: string }
 export interface Preferences { theme: Theme; autoplay: boolean }
