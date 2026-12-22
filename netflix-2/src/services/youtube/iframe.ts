@@ -1,7 +1,17 @@
 export interface YouTubePlayer {
   getCurrentTime(): number
   getDuration(): number
+  getVolume(): number
+  isMuted(): boolean
   playVideo(): void
+  pauseVideo(): void
+  seekTo(seconds: number, allowSeekAhead: boolean): void
+  setVolume(volume: number): void
+  mute(): void
+  unMute(): void
+  getPlaybackRate(): number
+  getAvailablePlaybackRates(): number[]
+  setPlaybackRate(rate: number): void
   destroy(): void
 }
 interface PlayerEvent { target: YouTubePlayer; data: number }

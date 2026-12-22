@@ -3,56 +3,166 @@ import { loadYouTube } from '@/services/youtube/iframe'
 import type { YouTubePlayer as Player } from '@/services/youtube/iframe'
 import type { Progress } from '@/types/domain'
 
+function timeLabel(seconds: number) {
+  const value = Math.max(0, Math.floor(seconds || 0))
+  const hours = Math.floor(value / 3600)
+  const minutes = Math.floor(value / 60) % 60
+  return (hours ? hours + ':' + String(minutes).padStart(2, '0') : String(minutes)) + ':' + String(value % 60).padStart(2, '0')
+}
+
 export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = false, onProgress, onEnded }: {
   videoId: string; episodeId: string; initialSeconds: number; autoplay?: boolean
   onProgress: (p: Progress) => void; onEnded: () => void
 }) {
   const host = useRef<HTMLDivElement>(null)
+  const shell = useRef<HTMLDivElement>(null)
+  const playerRef = useRef<Player | null>(null)
   const callbacks = useRef({ onProgress, onEnded })
   callbacks.current = { onProgress, onEnded }
+  const start = useRef(initialSeconds)
+  const resume = useRef(autoplay)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
-  const start = useRef(initialSeconds)
+  const [native, setNative] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [state, setState] = useState(-1)
+  const [time, setTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [volume, setVolume] = useState(100)
+  const [muted, setMuted] = useState(false)
+  const [rates, setRates] = useState<number[]>([1])
+  const [rate, setRate] = useState(1)
+  const [settings, setSettings] = useState(false)
+  const [fullscreen, setFullscreen] = useState(false)
+  const seeking = useRef(false)
+
   useEffect(() => {
-    let disposed = false, state = -1, player: Player | undefined, timer: number | undefined
+    let disposed = false, currentState = -1, player: Player | undefined, timer: number | undefined, poll: number | undefined
     const parent = host.current
     if (!parent) return
     const target = document.createElement('div')
     parent.replaceChildren(target)
-    setError('')
+    setError(''); setReady(false); setState(-1); setSettings(false)
     function save(completed = false) {
       if (!player) return
       try {
-        const seconds = player.getCurrentTime(), duration = player.getDuration()
-        if (!Number.isFinite(seconds) || seconds < 2 || !Number.isFinite(duration) || duration <= 0) return
-        callbacks.current.onProgress({ episodeId, seconds: completed ? duration : seconds, duration, completed, updatedAt: new Date().toISOString() })
+        const seconds = player.getCurrentTime(), length = player.getDuration()
+        if (!Number.isFinite(seconds) || seconds < 2 || !Number.isFinite(length) || length <= 0) return
+        callbacks.current.onProgress({ episodeId, seconds: completed ? length : seconds, duration: length, completed, updatedAt: new Date().toISOString() })
+      } catch { /* player ainda não está pronto */ }
+    }
+    function refresh() {
+      if (!player || disposed) return
+      try {
+        const length = player.getDuration(), position = player.getCurrentTime()
+        if (Number.isFinite(length)) setDuration(length)
+        if (!seeking.current && Number.isFinite(position)) setTime(position)
+        setMuted(player.isMuted()); setVolume(player.getVolume())
       } catch { /* player ainda não está pronto */ }
     }
     void loadYouTube().then(api => {
       if (disposed) return
       player = new api.Player(target, {
         host: 'https://www.youtube-nocookie.com', videoId, width: '100%', height: '100%',
-        playerVars: { origin: window.location.origin, playsinline: 1, start: Math.floor(start.current), autoplay: 0 },
+        playerVars: { origin: window.location.origin, playsinline: 1, start: Math.floor(start.current), autoplay: 0, controls: native ? 1 : 0 },
         events: {
-          onReady: event => { if (autoplay) event.target.playVideo() },
+          onReady: event => {
+            if (disposed) return
+            playerRef.current = event.target
+            setReady(true)
+            setRates(event.target.getAvailablePlaybackRates())
+            setRate(event.target.getPlaybackRate())
+            refresh()
+            poll = window.setInterval(refresh, 500)
+            if (resume.current) event.target.playVideo()
+          },
           onStateChange: event => {
-            state = event.data
+            if (disposed) return
+            currentState = event.data; setState(event.data)
             window.clearInterval(timer)
             if (event.data === 1) timer = window.setInterval(() => save(), 10000)
             if (event.data === 2) save()
             if (event.data === 0) { save(true); callbacks.current.onEnded() }
           },
-          onError: () => { window.clearInterval(timer); setError('O vídeo está indisponível ou não permite incorporação.') },
+          onError: () => { if (!disposed) { window.clearInterval(timer); setError('O vídeo está indisponível ou não permite incorporação.') } },
         },
       })
     }).catch(() => { if (!disposed) setError('Não foi possível carregar o player do YouTube.') })
-    const onPageHide = () => { if (state === 1 || state === 2) save() }
+    const onPageHide = () => { if (currentState === 1 || currentState === 2) save() }
     window.addEventListener('pagehide', onPageHide)
-    return () => { onPageHide(); disposed = true; window.removeEventListener('pagehide', onPageHide); window.clearInterval(timer); player?.destroy(); parent.replaceChildren() }
-  }, [videoId, episodeId, attempt, autoplay])
-  return <div className="player-shell">
-    <div className="player-host" ref={host} hidden={Boolean(error)} />
-    {error && <div className="player-error" role="alert"><p>{error}</p><button className="button secondary" onClick={() => setAttempt(n => n+1)}>Tentar novamente</button>
-      <a className="button secondary" href={'https://www.youtube.com/watch?v=' + videoId} target="_blank" rel="noreferrer">Abrir no YouTube ↗</a></div>}
+    return () => {
+      onPageHide(); disposed = true
+      window.removeEventListener('pagehide', onPageHide)
+      window.clearInterval(timer); window.clearInterval(poll)
+      playerRef.current = null; player?.destroy(); parent.replaceChildren()
+    }
+  }, [videoId, episodeId, attempt, autoplay, native])
+
+  useEffect(() => {
+    const update = () => setFullscreen(document.fullscreenElement === shell.current)
+    document.addEventListener('fullscreenchange', update)
+    return () => document.removeEventListener('fullscreenchange', update)
+  }, [])
+
+  function togglePlay() {
+    if (state === 1 || state === 3) playerRef.current?.pauseVideo()
+    else playerRef.current?.playVideo()
+  }
+  function seek(value: number) {
+    const next = Math.max(0, Math.min(duration || 0, value))
+    setTime(next); playerRef.current?.seekTo(next, true)
+  }
+  function changeMode() {
+    try { start.current = playerRef.current?.getCurrentTime() ?? time } catch { start.current = time }
+    resume.current = state === 1 || state === 3
+    seeking.current = false
+    setNative(value => !value)
+  }
+  function toggleFullscreen() {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+    else if (shell.current?.requestFullscreen) void shell.current.requestFullscreen().catch(() => {})
+  }
+  function toggleMute() {
+    if (muted || volume === 0) {
+      if (volume === 0) playerRef.current?.setVolume(70)
+      playerRef.current?.unMute(); setMuted(false)
+    } else { playerRef.current?.mute(); setMuted(true) }
+  }
+  return <div className="stream-player" ref={shell}>
+    <div className="player-shell">
+      <div className="player-host" ref={host} hidden={Boolean(error)} />
+      {error && <div className="player-error" role="alert"><p>{error}</p><button className="button secondary" onClick={() => setAttempt(n => n+1)}>Tentar novamente</button>
+        <a className="button secondary" href={'https://www.youtube.com/watch?v=' + videoId} target="_blank" rel="noreferrer">Abrir no YouTube ↗</a></div>}
+    </div>
+    {!error && <div className="stream-controls" aria-label="Controles de reprodução">
+      {!native && <>
+        <div className="stream-timeline">
+          <span>{timeLabel(time)}</span>
+          <input aria-label="Posição do vídeo" type="range" min={0} max={duration || 1} step={1} value={Math.min(time, duration || 1)} disabled={!ready || !duration}
+            onPointerDown={() => { seeking.current = true }}
+            onPointerUp={() => { seeking.current = false; seek(time) }}
+            onPointerCancel={() => { seeking.current = false }}
+            onChange={e => { const next = Number(e.target.value); setTime(next); if (!seeking.current) seek(next) }} />
+          <span>{timeLabel(duration)}</span>
+        </div>
+        <div className="stream-actions">
+          <button type="button" className="stream-button primary-control" disabled={!ready} onClick={togglePlay} aria-label={state === 1 || state === 3 ? 'Pausar' : 'Reproduzir'}>{state === 1 || state === 3 ? 'Ⅱ' : '▶'}</button>
+          <button type="button" className="stream-button" disabled={!ready} onClick={() => seek(time - 10)} aria-label="Voltar 10 segundos">−10s</button>
+          <button type="button" className="stream-button" disabled={!ready} onClick={() => seek(time + 10)} aria-label="Avançar 10 segundos">+10s</button>
+          <button type="button" className="stream-button" disabled={!ready} onClick={toggleMute} aria-label={muted || volume === 0 ? 'Ativar som' : 'Silenciar'}>{muted || volume === 0 ? 'Sem som' : 'Som'}</button>
+          <input className="stream-volume" aria-label="Volume" type="range" min={0} max={100} value={muted ? 0 : volume} disabled={!ready}
+            onChange={e => { const v = Number(e.target.value); setVolume(v); playerRef.current?.setVolume(v); if (v > 0) { playerRef.current?.unMute(); setMuted(false) } }} />
+          <div className="stream-spacer" />
+          <div className="stream-settings">
+            <button type="button" className="stream-button" aria-expanded={settings} onClick={() => setSettings(v => !v)}>Velocidade</button>
+            {settings && <div className="stream-menu" aria-label="Velocidade de reprodução">
+              {rates.map(r => <button type="button" key={r} aria-pressed={rate === r} onClick={() => { playerRef.current?.setPlaybackRate(r); setRate(r); setSettings(false) }}>{r}× {rate === r ? '✓' : ''}</button>)}
+            </div>}
+          </div>
+          <button type="button" className="stream-button" onClick={toggleFullscreen}>{fullscreen ? 'Sair da tela cheia' : 'Tela cheia'}</button>
+        </div>
+      </>}
+      <button type="button" className="stream-button youtube-mode" onClick={changeMode}>{native ? 'Voltar aos controles 2%' : 'Legendas e qualidade no YouTube'}</button>
+    </div>}
   </div>
 }
