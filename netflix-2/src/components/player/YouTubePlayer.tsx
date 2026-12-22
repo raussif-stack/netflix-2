@@ -21,6 +21,7 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   callbacks.current = { onProgress, onEnded }
   const start = useRef(initialSeconds)
   const resume = useRef(autoplay)
+  const playbackState = useRef(-1)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [native, setNative] = useState(false)
@@ -34,6 +35,9 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   const [rate, setRate] = useState(1)
   const [settings, setSettings] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const presentation = fullscreen || expanded
+  const nativeControls = native || presentation
   const seeking = useRef(false)
 
   useEffect(() => {
@@ -64,7 +68,7 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
       if (disposed) return
       player = new api.Player(target, {
         host: 'https://www.youtube-nocookie.com', videoId, width: '100%', height: '100%',
-        playerVars: { origin: window.location.origin, playsinline: 1, start: Math.floor(start.current), autoplay: 0, controls: native ? 1 : 0 },
+        playerVars: { origin: window.location.origin, playsinline: 1, start: Math.floor(start.current), autoplay: 0, controls: nativeControls ? 1 : 0 },
         events: {
           onReady: event => {
             if (disposed) return
@@ -78,7 +82,7 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
           },
           onStateChange: event => {
             if (disposed) return
-            currentState = event.data; setState(event.data)
+            currentState = event.data; playbackState.current = event.data; setState(event.data)
             window.clearInterval(timer)
             if (event.data === 1) timer = window.setInterval(() => save(), 10000)
             if (event.data === 2) save()
@@ -96,13 +100,36 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
       window.clearInterval(timer); window.clearInterval(poll)
       playerRef.current = null; player?.destroy(); parent.replaceChildren()
     }
-  }, [videoId, episodeId, attempt, autoplay, native])
+  }, [videoId, episodeId, attempt, autoplay, nativeControls])
 
   useEffect(() => {
-    const update = () => setFullscreen(document.fullscreenElement === shell.current)
+    const update = () => {
+      const active = document.fullscreenElement === shell.current
+      try { start.current = playerRef.current?.getCurrentTime() ?? start.current } catch { /* player indisponível */ }
+      resume.current = playbackState.current === 1 || playbackState.current === 3
+      setFullscreen(active)
+    }
     document.addEventListener('fullscreenchange', update)
     return () => document.removeEventListener('fullscreenchange', update)
   }, [])
+
+  useEffect(() => {
+    if (!expanded) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') closeExpanded() }
+    window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
+  }, [expanded])
+
+  function rememberPlayback() {
+    try { start.current = playerRef.current?.getCurrentTime() ?? time } catch { start.current = time }
+    resume.current = playbackState.current === 1 || playbackState.current === 3
+  }
+  function closeExpanded() {
+    rememberPlayback()
+    setExpanded(false)
+  }
 
   function togglePlay() {
     if (state === 1 || state === 3) playerRef.current?.pauseVideo()
@@ -113,14 +140,16 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
     setTime(next); playerRef.current?.seekTo(next, true)
   }
   function changeMode() {
-    try { start.current = playerRef.current?.getCurrentTime() ?? time } catch { start.current = time }
-    resume.current = state === 1 || state === 3
+    rememberPlayback()
     seeking.current = false
     setNative(value => !value)
   }
   function toggleFullscreen() {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
-    else if (shell.current?.requestFullscreen) void shell.current.requestFullscreen().catch(() => {})
+    else if (expanded) closeExpanded()
+    else if (shell.current?.requestFullscreen) {
+      void shell.current.requestFullscreen().catch(() => { rememberPlayback(); setExpanded(true) })
+    } else { rememberPlayback(); setExpanded(true) }
   }
   function toggleMute() {
     if (muted || volume === 0) {
@@ -128,13 +157,14 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
       playerRef.current?.unMute(); setMuted(false)
     } else { playerRef.current?.mute(); setMuted(true) }
   }
-  return <div className="stream-player" ref={shell}>
+  return <div className={'stream-player' + (expanded ? ' stream-expanded' : '')} ref={shell}>
+    {expanded && <button type="button" className="stream-button stream-expanded-exit" onClick={closeExpanded}>Sair da tela cheia</button>}
     <div className="player-shell">
       <div className="player-host" ref={host} hidden={Boolean(error)} />
       {error && <div className="player-error" role="alert"><p>{error}</p><button className="button secondary" onClick={() => setAttempt(n => n+1)}>Tentar novamente</button>
         <a className="button secondary" href={'https://www.youtube.com/watch?v=' + videoId} target="_blank" rel="noreferrer">Abrir no YouTube ↗</a></div>}
     </div>
-    {!error && <div className="stream-controls" aria-label="Controles de reprodução">
+    {!error && !presentation && <div className="stream-controls" aria-label="Controles de reprodução">
       {!native && <>
         <div className="stream-timeline">
           <span>{timeLabel(time)}</span>

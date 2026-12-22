@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { YouTubePlayer } from '@/components/player/YouTubePlayer'
 
 const mock = vi.hoisted(() => ({
-  options: null as null | { events: { onReady: (event: { target: unknown }) => void; onStateChange: (event: { data: number }) => void } },
+  options: null as null | { playerVars: Record<string, string | number>; events: { onReady: (event: { target: unknown }) => void; onStateChange: (event: { data: number }) => void } },
   player: {
     getCurrentTime: vi.fn(() => 30), getDuration: vi.fn(() => 120),
     getVolume: vi.fn(() => 80), isMuted: vi.fn(() => false),
@@ -26,6 +26,24 @@ vi.mock('@/services/youtube/iframe', () => ({
 }))
 
 describe('controles do player', () => {
+  it('usa a área inteira na apresentação e restaura os controles ao sair', async () => {
+    const { container } = render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} onProgress={vi.fn()} onEnded={vi.fn()} />)
+    const shell = container.firstElementChild as HTMLDivElement
+    Object.defineProperty(shell, 'requestFullscreen', { configurable: true, value: vi.fn(async () => {
+      Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: shell })
+      document.dispatchEvent(new Event('fullscreenchange'))
+    }) })
+    await waitFor(() => expect((screen.getByRole('button', { name: 'Reproduzir' }) as HTMLButtonElement).disabled).toBe(false))
+    await userEvent.click(screen.getByRole('button', { name: 'Tela cheia' }))
+    await waitFor(() => expect(mock.options?.playerVars.controls).toBe(1))
+    expect(screen.queryByLabelText('Controles de reprodução')).toBeNull()
+    act(() => {
+      Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: null })
+      document.dispatchEvent(new Event('fullscreenchange'))
+    })
+    await waitFor(() => expect(mock.options?.playerVars.controls).toBe(0))
+    expect(screen.getByLabelText('Controles de reprodução')).toBeTruthy()
+  })
   it('controla reprodução e permite acessar as opções do YouTube', async () => {
     render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} onProgress={vi.fn()} onEnded={vi.fn()} />)
     const play = screen.getByRole('button', { name: 'Reproduzir' })
