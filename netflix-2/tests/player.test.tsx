@@ -26,6 +26,35 @@ vi.mock('@/services/youtube/iframe', () => ({
 }))
 
 describe('controles do player', () => {
+  it('mostra carregamento e permite cancelar o avanço de 10 segundos', async () => {
+    vi.useFakeTimers()
+    const next = vi.fn()
+    try {
+      render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} hasNext autoNext onProgress={vi.fn()} onEnded={next} />)
+      expect(screen.getByText('Carregando episódio')).toBeTruthy()
+      await act(async () => { await Promise.resolve(); await Promise.resolve() })
+      act(() => mock.options?.events.onStateChange({ data: 0 }))
+      expect(screen.getByText('Próximo episódio em 10s')).toBeTruthy()
+      act(() => { vi.advanceTimersByTime(3000) })
+      expect(screen.getByText('Próximo episódio em 7s')).toBeTruthy()
+      act(() => screen.getByRole('button', { name: 'Cancelar avanço' }).click())
+      act(() => { vi.advanceTimersByTime(12000) })
+      expect(next).not.toHaveBeenCalled()
+      act(() => screen.getByRole('button', { name: 'Próximo episódio' }).click())
+      expect(next).toHaveBeenCalledOnce()
+    } finally { vi.useRealTimers() }
+  })
+  it('avança após dez segundos quando a reprodução automática está ativa', async () => {
+    vi.useFakeTimers()
+    const next = vi.fn()
+    try {
+      render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} hasNext autoNext onProgress={vi.fn()} onEnded={next} />)
+      await act(async () => { await Promise.resolve(); await Promise.resolve() })
+      act(() => mock.options?.events.onStateChange({ data: 0 }))
+      act(() => { vi.advanceTimersByTime(10000) })
+      expect(next).toHaveBeenCalledOnce()
+    } finally { vi.useRealTimers() }
+  })
   it('usa a área inteira na apresentação e restaura os controles ao sair', async () => {
     const { container } = render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} onProgress={vi.fn()} onEnded={vi.fn()} />)
     const shell = container.firstElementChild as HTMLDivElement

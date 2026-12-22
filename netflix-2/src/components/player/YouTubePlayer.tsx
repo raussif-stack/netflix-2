@@ -10,8 +10,9 @@ function timeLabel(seconds: number) {
   return (hours ? hours + ':' + String(minutes).padStart(2, '0') : String(minutes)) + ':' + String(value % 60).padStart(2, '0')
 }
 
-export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = false, onProgress, onEnded }: {
+export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = false, hasNext = false, autoNext = false, onProgress, onEnded }: {
   videoId: string; episodeId: string; initialSeconds: number; autoplay?: boolean
+  hasNext?: boolean; autoNext?: boolean
   onProgress: (p: Progress) => void; onEnded: () => void
 }) {
   const host = useRef<HTMLDivElement>(null)
@@ -26,6 +27,10 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   const [attempt, setAttempt] = useState(0)
   const [native, setNative] = useState(false)
   const [ready, setReady] = useState(false)
+  const [buffering, setBuffering] = useState(false)
+  const [ended, setEnded] = useState(false)
+  const [countdown, setCountdown] = useState<number | null>(null)
+  const [cancelled, setCancelled] = useState(false)
   const [state, setState] = useState(-1)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -41,12 +46,33 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   const seeking = useRef(false)
 
   useEffect(() => {
+    start.current = initialSeconds
+    resume.current = autoplay
+    playbackState.current = -1
+    setEnded(false); setCountdown(null); setCancelled(false)
+    // O progresso pode mudar durante a reprodução. Só reiniciamos ao trocar de episódio.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [episodeId, videoId])
+
+  useEffect(() => {
+    if (!ended || !hasNext || !autoNext || cancelled) { setCountdown(null); return }
+    const deadline = Date.now() + 10000
+    setCountdown(10)
+    const timer = window.setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+      setCountdown(remaining)
+      if (!remaining) { window.clearInterval(timer); callbacks.current.onEnded() }
+    }, 200)
+    return () => window.clearInterval(timer)
+  }, [ended, hasNext, autoNext, cancelled])
+
+  useEffect(() => {
     let disposed = false, currentState = -1, player: Player | undefined, timer: number | undefined, poll: number | undefined
     const parent = host.current
     if (!parent) return
     const target = document.createElement('div')
     parent.replaceChildren(target)
-    setError(''); setReady(false); setState(-1); setSettings(false)
+    setError(''); setReady(false); setBuffering(false); setState(-1); setSettings(false)
     function save(completed = false) {
       if (!player) return
       try {
@@ -83,10 +109,12 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
           onStateChange: event => {
             if (disposed) return
             currentState = event.data; playbackState.current = event.data; setState(event.data)
+            setBuffering(event.data === 3)
+            if (event.data === 1) setEnded(false)
             window.clearInterval(timer)
             if (event.data === 1) timer = window.setInterval(() => save(), 10000)
             if (event.data === 2) save()
-            if (event.data === 0) { save(true); callbacks.current.onEnded() }
+            if (event.data === 0) { save(true); setCancelled(false); setEnded(true) }
           },
           onError: () => { if (!disposed) { window.clearInterval(timer); setError('O vídeo está indisponível ou não permite incorporação.') } },
         },
@@ -135,6 +163,10 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
     if (state === 1 || state === 3) playerRef.current?.pauseVideo()
     else playerRef.current?.playVideo()
   }
+  function replay() {
+    setEnded(false); setCountdown(null); setCancelled(false)
+    playerRef.current?.seekTo(0, true); playerRef.current?.playVideo()
+  }
   function seek(value: number) {
     const next = Math.max(0, Math.min(duration || 0, value))
     setTime(next); playerRef.current?.seekTo(next, true)
@@ -160,11 +192,24 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   return <div className={'stream-player' + (expanded ? ' stream-expanded' : '')} ref={shell}>
     {expanded && <button type="button" className="stream-button stream-expanded-exit" onClick={closeExpanded}>Sair da tela cheia</button>}
     <div className="player-shell">
-      <div className="player-host" ref={host} hidden={Boolean(error)} />
+      <div className={'player-host' + ((!ready || ended) && !error ? ' player-host-concealed' : '')} ref={host} hidden={Boolean(error)} />
+      {!error && !ready && <div className="stream-message stream-loading" role="status">
+        <span className="stream-mark" aria-hidden="true">2%</span><strong>Carregando episódio</strong><span>Preparando a reprodução…</span>
+      </div>}
+      {!error && ended && <div className="stream-message stream-ended" role="region" aria-label="Episódio encerrado">
+        <span className="stream-mark" aria-hidden="true">2%</span><strong>Episódio encerrado</strong>
+        {countdown !== null && <span role="status">Próximo episódio em {countdown}s</span>}
+        <div className="stream-end-actions">
+          <button type="button" className="stream-button primary-control" onClick={replay}>Rever episódio</button>
+          {hasNext && <button type="button" className="stream-button" onClick={onEnded}>Próximo episódio</button>}
+          {countdown !== null && <button type="button" className="stream-button" onClick={() => setCancelled(true)}>Cancelar avanço</button>}
+        </div>
+      </div>}
       {error && <div className="player-error" role="alert"><p>{error}</p><button className="button secondary" onClick={() => setAttempt(n => n+1)}>Tentar novamente</button>
         <a className="button secondary" href={'https://www.youtube.com/watch?v=' + videoId} target="_blank" rel="noreferrer">Abrir no YouTube ↗</a></div>}
     </div>
     {!error && !presentation && <div className="stream-controls" aria-label="Controles de reprodução">
+      {buffering && !ended && <div className="stream-buffering" role="status">Carregando vídeo…</div>}
       {!native && <>
         <div className="stream-timeline">
           <span>{timeLabel(time)}</span>
@@ -183,14 +228,12 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
           <input className="stream-volume" aria-label="Volume" type="range" min={0} max={100} value={muted ? 0 : volume} disabled={!ready}
             onChange={e => { const v = Number(e.target.value); setVolume(v); playerRef.current?.setVolume(v); if (v > 0) { playerRef.current?.unMute(); setMuted(false) } }} />
           <div className="stream-spacer" />
-          <div className="stream-settings">
-            <button type="button" className="stream-button" aria-expanded={settings} onClick={() => setSettings(v => !v)}>Velocidade</button>
-            {settings && <div className="stream-menu" aria-label="Velocidade de reprodução">
-              {rates.map(r => <button type="button" key={r} aria-pressed={rate === r} onClick={() => { playerRef.current?.setPlaybackRate(r); setRate(r); setSettings(false) }}>{r}× {rate === r ? '✓' : ''}</button>)}
-            </div>}
-          </div>
+          <button type="button" className="stream-button" aria-expanded={settings} onClick={() => setSettings(v => !v)}>Velocidade</button>
           <button type="button" className="stream-button" onClick={toggleFullscreen}>{fullscreen ? 'Sair da tela cheia' : 'Tela cheia'}</button>
         </div>
+        {settings && <div className="stream-menu" aria-label="Velocidade de reprodução">
+          {rates.map(r => <button type="button" key={r} aria-pressed={rate === r} onClick={() => { playerRef.current?.setPlaybackRate(r); setRate(r); setSettings(false) }}>{r}× {rate === r ? '✓' : ''}</button>)}
+        </div>}
       </>}
       <button type="button" className="stream-button youtube-mode" onClick={changeMode}>{native ? 'Voltar aos controles 2%' : 'Legendas e qualidade no YouTube'}</button>
     </div>}

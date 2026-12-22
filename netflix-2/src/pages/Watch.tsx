@@ -30,9 +30,9 @@ export default function Watch() {
     <Link className="back-link" to={'/serie/' + encodeURIComponent(item.id)}>← {item.title}</Link>
     <p className="eyebrow">{found.season.title} · {episode.title}</p>
     <h1>{episode.customTitle || episode.title}</h1>
-    {episode.youtubeId ? ready && <YouTubePlayer key={episode.id} videoId={episode.youtubeId} episodeId={episode.id}
+    {episode.youtubeId ? ready && <YouTubePlayer videoId={episode.youtubeId} episodeId={episode.id} hasNext={Boolean(next?.youtubeId)} autoNext={activity.preferences.autoplay}
       initialSeconds={progress && !progress.completed ? progress.seconds : 0} autoplay={Boolean((location.state as { autoplay?: boolean } | null)?.autoplay)} onProgress={recordProgress}
-      onEnded={() => { if (activity.preferences.autoplay && next?.youtubeId) navigate(url(next.id), { state: { autoplay: true } }) }} /> :
+      onEnded={() => { if (next?.youtubeId) navigate(url(next.id), { state: { autoplay: true } }) }} /> :
       <div className="player-shell player-error" role="status">Vídeo ainda não cadastrado.</div>}
     <div className="watch-controls">
       {previous && <Link className="button secondary" to={url(previous.id)}>← Anterior</Link>}
