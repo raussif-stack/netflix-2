@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { BrandWordmark } from '@/components/common/BrandWordmark'
 
 export function BrandIntro({ onComplete }: { onComplete: () => void }) {
   const element = useRef<HTMLDivElement>(null)
@@ -26,7 +27,7 @@ export function BrandIntro({ onComplete }: { onComplete: () => void }) {
       <path d="M200 17v18m0 330v18M17 200h18m330 0h18" stroke="currentColor" />
     </svg>
     <div className="intro-center">
-      <span className="intro-mark">{Array.from('NETFLIX 2%').map((letter, i) => <span key={i} className={'intro-letter' + (i > 7 ? ' intro-percent' : '')}>{letter === ' ' ? '\u00a0' : letter}</span>)}<i className="intro-light" /></span>
+      <span className="intro-mark"><BrandWordmark letterClassName="intro-letter" /><i className="intro-light" /></span>
       <span className="intro-caption">CATÁLOGO DE SÉRIES</span>
     </div>
   </div>, document.body)

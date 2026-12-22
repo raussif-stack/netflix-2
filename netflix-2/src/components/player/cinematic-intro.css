@@ -4,67 +4,77 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at center, #12374d, #02040a 75%);
+  container-type: inline-size;
   isolation: isolate;
+  background: radial-gradient(ellipse at center, #28121e 0%, #100d17 40%, #090a10 75%);
 }
-.intro-art { width: 100%; height: 100%; display: block; }
-.intro-title { font: 900 86px system-ui, sans-serif; letter-spacing: 3px; }
-.intro-subtitle { font: 650 25px system-ui, sans-serif; letter-spacing: 12px; }
-.intro-letter-glow { animation: intro-title-light 8s ease-in-out both; }
-.intro-fragment {
+.episode-intro-scene { position: absolute; inset: 0; display: grid; place-items: center; animation: episode-scene 8s ease-in-out both; }
+.episode-intro-orbit {
+  position: absolute;
+  width: min(65%, 65cqh, 28rem);
+  max-height: 85%;
+  color: #ef4561;
+  opacity: .35;
+  animation: episode-orbit 8s ease-out both;
+}
+.episode-intro-lockup { position: relative; display: grid; justify-items: center; gap: .35em; font-size: clamp(1.4rem, 9cqw, 7rem); line-height: 1; }
+.episode-intro-lockup .brand-wordmark { filter: drop-shadow(0 0 .12em #f3253c66); }
+.episode-intro-lockup .brand-letter {
+  clip-path: inset(0 100% 0 0);
+  animation: episode-letter-write .65s ease-out both;
+  animation-delay: calc(.65s + var(--letter-index) * .38s);
+}
+.episode-intro-lockup .brand-letter-fill {
   opacity: 0;
-  animation: intro-dissolve 2.7s cubic-bezier(.2,.55,.35,1) 4.9s both;
-  animation-delay: calc(4.9s + var(--fragment-delay));
+  animation: episode-letter-fill .5s ease-out both;
+  animation-delay: calc(.88s + var(--letter-index) * .38s);
 }
-.intro-beam { transform-origin: center; opacity: 0; }
-.intro-beam-one { animation: intro-sweep 8s ease-in-out both; }
-.intro-beam-two { animation: intro-sweep-reverse 8s ease-in-out both; }
-.intro-streaks { opacity: 0; animation: intro-streaks 8s ease-in-out both; }
-.intro-stars { animation: intro-stars 8s ease-in-out both; }
+.episode-intro-lockup .brand-letter::after {
+  content: attr(data-letter);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px #ff9ba8;
+  text-shadow: 0 0 .13em #ff4058;
+  animation: episode-letter-outline .8s ease-out both;
+  animation-delay: calc(.65s + var(--letter-index) * .38s);
+  pointer-events: none;
+}
+.episode-intro-lockup .brand-letter-accent::after { -webkit-text-stroke-color: #fff; text-shadow: 0 0 .13em #fff; }
+.episode-intro-prefix, .episode-intro-caption {
+  color: #e6c6cf;
+  font-size: .15em;
+  font-weight: 750;
+  letter-spacing: .24em;
+  opacity: 0;
+  animation: episode-caption 8s ease-in-out both;
+}
+.episode-intro-caption { font-size: .16em; }
 .intro-skip {
   position: absolute;
   right: max(.7rem, env(safe-area-inset-right));
   bottom: max(.7rem, env(safe-area-inset-bottom));
-  border: 1px solid #5b8199;
+  border: 1px solid #76505d;
   border-radius: .55rem;
   padding: .5rem .8rem;
-  background: #091422dd;
-  color: #eafaff;
+  background: #160e17dd;
+  color: #f5f3f4;
   font: inherit;
   font-size: .8rem;
   cursor: pointer;
 }
-.intro-skip:focus-visible { outline: 2px solid #6ef3ff; outline-offset: 3px; }
-@keyframes intro-title-light {
-  0%, 12% { opacity: 0; }
-  27%, 58% { opacity: 1; }
-  72%, 100% { opacity: 0; }
-}
-@keyframes intro-dissolve {
-  0% { opacity: 0; transform: translate(0,0); }
-  18% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--fragment-x),var(--fragment-y)) skewX(-12deg); }
-}
-@keyframes intro-sweep {
-  0% { opacity: 0; transform: translate(-32%, 12%); }
-  20% { opacity: .85; }
-  48% { opacity: .2; }
-  72% { opacity: .9; }
-  100% { opacity: 0; transform: translate(36%, -12%); }
-}
-@keyframes intro-sweep-reverse {
-  0%, 18% { opacity: 0; transform: translate(30%, -10%); }
-  36%, 70% { opacity: .55; }
-  100% { opacity: 0; transform: translate(-32%, 14%); }
-}
-@keyframes intro-streaks {
-  0%, 55% { opacity: 0; transform: translateX(-8%); }
-  72% { opacity: .9; }
-  100% { opacity: 0; transform: translateX(15%); }
-}
-@keyframes intro-stars { 0%, 100% { opacity: .35; } 45% { opacity: 1; } }
+.intro-skip:focus-visible { outline: 2px solid #ff6272; outline-offset: 3px; }
+@keyframes episode-letter-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes episode-letter-fill { from { opacity: 0; } to { opacity: 1; } }
+@keyframes episode-letter-outline { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes episode-caption { 0%, 8% { opacity: 0; } 23%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes episode-scene { 0% { opacity: .2; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes episode-orbit { from { opacity: 0; transform: scale(.9) rotate(-8deg); } 30%, 80% { opacity: .35; } to { opacity: 0; transform: scale(1.04) rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .intro-beam, .intro-fragments, .intro-streaks { display: none; }
-  .intro-stars { animation: none; }
-  .intro-letter-glow { animation: none; opacity: 1; }
+  .episode-intro-scene, .episode-intro-orbit, .episode-intro-lockup .brand-letter,
+  .episode-intro-lockup .brand-letter-fill, .episode-intro-lockup .brand-letter::after,
+  .episode-intro-prefix, .episode-intro-caption { animation: none !important; }
+  .episode-intro-lockup .brand-letter { clip-path: none; }
+  .episode-intro-lockup .brand-letter-fill, .episode-intro-prefix, .episode-intro-caption { opacity: 1; }
+  .episode-intro-lockup .brand-letter::after { display: none; }
 }

@@ -142,6 +142,9 @@ progress { width: min(100%, 15rem); accent-color: var(--accent-solid); }
 .site-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: 1.8rem var(--gutter); margin-top: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
 .brand-intro { position: fixed; inset: 0; display: grid; place-items: center; background: #0d0d12; z-index: 10; pointer-events: none; }
 .intro-mark { color: #f3253c; font-size: clamp(2.5rem, 9vw, 7rem); font-weight: 950; letter-spacing: -.08em; }
+.brand-wordmark { display: inline-block; white-space: nowrap; color: #f3253c; font-weight: 950; letter-spacing: -.08em; }
+.brand-letter { position: relative; display: inline-block; }
+.brand-letter-accent { color: #f5f3f4; }
 @media (max-width: 800px) {
   .site-header { flex-wrap: wrap; gap: .65rem 1rem; }
   .site-header nav { order: 3; width: 100%; gap: 1.2rem; }
