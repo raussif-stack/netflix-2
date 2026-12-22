@@ -5,6 +5,7 @@ import { useActivity } from '@/app/providers/ActivityProvider'
 import { assetUrl } from '@/services/catalog/repository'
 import { EpisodeCard } from '@/components/cards/EpisodeCard'
 import { Carousel } from '@/components/common/Carousel'
+import { RatingControl } from '@/components/common/RatingControl'
 
 export default function Series() {
   const { slug } = useParams()
@@ -28,6 +29,7 @@ export default function Series() {
   return <>
     <section className="series-banner" style={{ backgroundImage: 'linear-gradient(0deg, rgba(10,10,14,.9), rgba(10,10,14,.15)), url("' + assetUrl(item.banner) + '")' }}>
       <div><Link to="/" className="back-link">← Catálogo</Link><p className="eyebrow">{item.category}</p><h1>{item.title}</h1></div>
+      <div className="banner-rating"><RatingControl kind="series" id={item.id} title={item.title} /></div>
     </section>
     <div className="content-wrap">
       <div className="series-description"><img src={assetUrl(item.poster)} alt={'Capa de ' + item.title} />

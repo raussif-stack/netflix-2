@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { useActivity } from '@/app/providers/ActivityProvider'
 import { assetUrl } from '@/services/catalog/repository'
 import { useNeonBorder } from '@/components/common/useNeonBorder'
+import { RatingControl } from '@/components/common/RatingControl'
 import type { Episode } from '@/types/domain'
 
 export function EpisodeCard({ episode, seriesId, fallback, history }: {
@@ -29,7 +30,9 @@ export function EpisodeCard({ episode, seriesId, fallback, history }: {
         <span className="muted">{history ? history.seriesTitle + ' · ' + new Date(history.date).toLocaleDateString('pt-BR') : progress?.completed ? 'Assistido' : progress?.seconds ? 'Em andamento' : episode.youtubeId ? 'Assistir →' : 'Vídeo indisponível'}</span>
       </div>
     </Link>
-    {!history && <button type="button" className="small-button episode-save" disabled={!ready} aria-pressed={saved}
-      onClick={() => toggleEpisodeFavorite(episode.id)}>{saved ? '✓ Salvo' : '+ Salvar episódio'}</button>}
+    {!history && <div className="episode-card-actions"><button type="button" className="small-button episode-save" disabled={!ready} aria-pressed={saved}
+      onClick={() => toggleEpisodeFavorite(episode.id)}>{saved ? '✓ Salvo' : '+ Salvar episódio'}</button>
+      <RatingControl kind="episode" id={episode.id} title={episode.customTitle || episode.title} />
+    </div>}
   </article>
 }

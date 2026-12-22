@@ -23,6 +23,7 @@ try {
   await db.exec(fs.readFileSync('supabase/migrations/001_initial.sql', 'utf8'))
   await db.exec(fs.readFileSync('supabase/migrations/002_private_avatars.sql', 'utf8'))
   await db.exec(fs.readFileSync('supabase/migrations/003_catalog_images.sql', 'utf8'))
+  await db.exec(fs.readFileSync('supabase/migrations/004_ratings.sql', 'utf8'))
   const seed = fs.readFileSync('supabase/seed/catalog.sql', 'utf8')
   await db.exec(seed)
   await db.exec(seed)
@@ -83,5 +84,15 @@ try {
   assert.equal((await db.query('select count(*)::int as n from storage.objects')).rows[0].n, 1)
   await db.exec("delete from storage.objects")
   assert.equal((await db.query('select count(*)::int as n from storage.objects')).rows[0].n, 0)
-  console.log('PostgreSQL local: catálogo idêntico e políticas RLS de dados e avatares verificadas.')
+  await db.exec(`insert into public.series_ratings(user_id,series_id,stars) values ('00000000-0000-4000-8000-000000000001','vida-2',5);
+    insert into public.episode_ratings(user_id,episode_id,stars) values ('00000000-0000-4000-8000-000000000001','vida-2:1:001',4);`)
+  await assert.rejects(() => db.exec("insert into public.series_ratings(user_id,series_id,stars) values ('00000000-0000-4000-8000-000000000002','vida-2',2)"))
+  await assert.rejects(() => db.exec("update public.series_ratings set stars=6 where series_id='vida-2'"))
+  await db.exec("select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false)")
+  assert.equal((await db.query('select count(*)::int as n from public.series_ratings')).rows[0].n, 0)
+  await db.exec("insert into public.series_ratings(user_id,series_id,stars) values ('00000000-0000-4000-8000-000000000002','vida-2',3); reset role; set role anon;")
+  const ratings = (await db.query("select average::float as average, vote_count::int as count from public.rating_summaries() where kind='series' and target_id='vida-2'")).rows
+  assert.deepEqual(ratings, [{ average: 4, count: 2 }])
+  await assert.rejects(() => db.query('select * from public.series_ratings'))
+  console.log('PostgreSQL local: catálogo, avaliações e políticas RLS verificadas.')
 } finally { await db.close() }
