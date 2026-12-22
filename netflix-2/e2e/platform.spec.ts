@@ -1,5 +1,20 @@
 import { test, expect } from '@playwright/test'
 
+test('episódios revelam ao navegar no carrossel ou rolar no celular', async ({ page }) => {
+  await page.goto('/serie/vida-2')
+  const carousel = page.getByRole('region', { name: 'Episódios da temporada' })
+  await expect(carousel).toBeVisible()
+  const first = page.locator('#ep-vida-2\\:1\\:001')
+  await first.scrollIntoViewIfNeeded()
+  await expect(first).toHaveAttribute('data-revealed', 'true')
+  await expect(first).toHaveClass(/neon-border/)
+  await page.getByLabel('Ir ao episódio').fill('25')
+  await page.getByRole('button', { name: 'Ir', exact: true }).click()
+  await expect(page.locator('#ep-vida-2\\:1\\:025')).toHaveAttribute('data-revealed', 'true')
+  const display = await carousel.locator('.carousel-track').evaluate(el => getComputedStyle(el).display)
+  expect(display).toBe((page.viewportSize()?.width || 0) <= 800 ? 'grid' : 'flex')
+})
+
 test('catálogo e continuar assistindo usam carrosséis sem coleções', async ({ page }) => {
   await page.addInitScript(() => {
     const id = 'vida-2:1:001', now = new Date().toISOString()

@@ -221,9 +221,38 @@ body {
 .continue-art progress::-webkit-progress-value { background: var(--accent); }
 .continue-art progress::-moz-progress-bar { background: var(--accent); }
 .continue-card:hover { border-color: var(--accent); }
+.episode-carousel .carousel-track > .episode-card { width: clamp(17rem, 25vw, 22rem); }
+.episode-card {
+  position: relative; display: flex; flex-direction: column; gap: .55rem;
+  padding: .65rem; border: 1px solid var(--edge); border-radius: .85rem;
+  background: linear-gradient(145deg, var(--raised), var(--surface) 70%);
+  opacity: 0; transform: translateY(16px) scale(.97); filter: blur(3px);
+  transition: opacity .5s var(--ease-cinema), transform .5s var(--ease-cinema), filter .5s var(--ease-cinema);
+}
+.episode-card[data-revealed='true'], .episode-card:focus-within { opacity: 1; transform: none; filter: none; }
+.episode-card-link { display: grid; gap: .65rem; text-decoration: none; color: var(--text); }
+.episode-card-art { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .55rem; background: var(--raised); }
+.episode-card-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s var(--ease-cinema); }
+.episode-card-link:hover img { transform: scale(1.04); }
+.episode-card-art progress { position: absolute; bottom: 0; left: 0; width: 100%; height: .3rem; }
+.episode-card-copy { display: grid; gap: .35rem; padding: 0 .2rem; }
+.episode-card-copy .muted { font-size: .85rem; }
+.episode-save { align-self: start; margin: auto .2rem 0; }
+.episode-card.neon-border::after { opacity: .85; }
+.episode-card[data-neon-active='false']::before, .episode-card[data-neon-active='false']::after { visibility: hidden; }
 @media (max-width: 600px) {
   .catalog-carousel .carousel-track > .series-card { width: min(68vw, 18rem); }
   .continue-carousel .carousel-track > .continue-card { width: min(78vw, 19rem); }
+}
+@media (max-width: 800px) {
+  .episode-carousel .carousel-controls { display: none; }
+  .episode-carousel .carousel-viewport { overflow: visible; scroll-snap-type: none; }
+  .episode-carousel .carousel-track { display: grid; width: 100%; gap: .8rem; padding: .75rem .25rem 1rem; }
+  .episode-carousel .carousel-track > .episode-card { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .episode-card, .episode-card[data-revealed='true'] { opacity: 1; transform: none; filter: none; transition: none; }
+  .episode-card-link img { transition: none; }
 }
 @keyframes back-to-top-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .back-to-top { animation: none; transition: none; } }

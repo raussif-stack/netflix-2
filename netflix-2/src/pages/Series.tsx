@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router'
 import { useCatalog } from '@/app/providers/CatalogProvider'
 import { useActivity } from '@/app/providers/ActivityProvider'
 import { assetUrl } from '@/services/catalog/repository'
-import { EpisodeRow } from '@/components/cards/EpisodeRow'
+import { EpisodeCard } from '@/components/cards/EpisodeCard'
+import { Carousel } from '@/components/common/Carousel'
 
 export default function Series() {
   const { slug } = useParams()
@@ -22,7 +23,7 @@ export default function Series() {
     const target = episodes.find(e => e.number === Number(jump))
     if (!target) { setMessage('Número de episódio não encontrado.'); return }
     setMessage('')
-    document.getElementById('ep-' + target.id)?.scrollIntoView({ block: 'center' })
+    document.getElementById('ep-' + target.id)?.scrollIntoView({ block: 'center', inline: 'center' })
   }
   return <>
     <section className="series-banner" style={{ backgroundImage: 'linear-gradient(0deg, rgba(10,10,14,.9), rgba(10,10,14,.15)), url("' + assetUrl(item.banner) + '")' }}>
@@ -40,7 +41,9 @@ export default function Series() {
           <form onSubmit={e => { e.preventDefault(); goToEpisode() }}><label>Ir ao episódio <input type="number" min="1" value={jump} onChange={e => setJump(e.target.value)} required /></label><button>Ir</button></form>
         </div>
         {message && <p role="status">{message}</p>}
-        <div className="episode-list">{episodes.map(e => <div id={'ep-' + e.id} key={e.id}><EpisodeRow episode={e} seriesId={item.id} fallback={item.posterFallback || item.poster} /></div>)}</div>
+        <Carousel label="Episódios da temporada" className="episode-carousel">
+          {episodes.map(e => <EpisodeCard key={e.id} episode={e} seriesId={item.id} fallback={item.posterFallback || item.poster} />)}
+        </Carousel>
       </section>
     </div>
   </>
