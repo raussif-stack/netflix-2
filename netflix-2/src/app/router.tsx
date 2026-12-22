@@ -1,29 +1,40 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { useCatalog } from '@/app/providers/CatalogProvider'
 
+const Legacy = lazy(() => import('@/pages/Legacy'))
 const Home = lazy(() => import('@/pages/Home'))
-const PlannedPage = lazy(() => import('@/pages/PlannedPage'))
+const Series = lazy(() => import('@/pages/Series'))
+const Watch = lazy(() => import('@/pages/Watch'))
+const Search = lazy(() => import('@/pages/Search'))
+const Account = lazy(() => import('@/pages/Account'))
+const Library = lazy(() => import('@/pages/Library'))
+const Admin = lazy(() => import('@/pages/Admin'))
 
 export function AppRoutes() {
-  return (
-    <AppLayout>
-      <Suspense fallback={<p role="status">Carregando…</p>}>
+  const { loading, error, reload } = useCatalog()
+  return <AppLayout>
+    {loading ? <p className="notice" role="status">Carregando catálogo…</p> :
+      error ? <div className="notice" role="alert">{error} <button onClick={reload}>Tentar novamente</button></div> :
+      <Suspense fallback={<p className="notice" role="status">Carregando página…</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/serie/:slug" element={<PlannedPage title="Série" />} />
-          <Route path="/assistir/:serieId/:episodioId" element={<PlannedPage title="Reprodução" />} />
-          <Route path="/login" element={<PlannedPage title="Login" />} />
-          <Route path="/cadastro" element={<PlannedPage title="Cadastro" />} />
-          <Route path="/recuperar-senha" element={<PlannedPage title="Recuperar senha" />} />
-          <Route path="/perfil" element={<PlannedPage title="Perfil" />} />
-          <Route path="/minha-lista" element={<PlannedPage title="Minha lista" />} />
-          <Route path="/historico" element={<PlannedPage title="Histórico" />} />
-          <Route path="/admin" element={<PlannedPage title="Administração" />} />
-          <Route path="*" element={<PlannedPage title="Página não encontrada" missing />} />
+          <Route path="/pages/serie.html" element={<Legacy watch={false} />} />
+          <Route path="/pages/assistir.html" element={<Legacy watch />} />
+          <Route path="/serie/:slug" element={<Series />} />
+          <Route path="/assistir/:serieId/:episodioId" element={<Watch />} />
+          <Route path="/buscar" element={<Search />} />
+          <Route path="/login" element={<Account mode="login" />} />
+          <Route path="/cadastro" element={<Account mode="register" />} />
+          <Route path="/recuperar-senha" element={<Account mode="recover" />} />
+          <Route path="/redefinir-senha" element={<Account mode="reset" />} />
+          <Route path="/perfil" element={<Account mode="profile" />} />
+          <Route path="/minha-lista" element={<Library mode="favorites" />} />
+          <Route path="/historico" element={<Library mode="history" />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<section className="foundation"><h1>Página não encontrada</h1><a href="/">Voltar ao início</a></section>} />
         </Routes>
-      </Suspense>
-    </AppLayout>
-  )
+      </Suspense>}
+  </AppLayout>
 }
-

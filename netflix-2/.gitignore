@@ -1,7 +1,12 @@
 node_modules/
 dist/
+.npm-cache/
+.playwright-browsers/
+playwright-report/
+test-results/
 .env
 .env.*
 !.env.example
 *.tsbuildinfo
 
+.vite-cache/

@@ -1,0 +1,1880 @@
+[
+  {
+    "id": "vida-2",
+    "titulo": "A VIDA 2%",
+    "categoria": "DESENVOLVIMENTO PESSOAL",
+    "descricao": "Uma série sobre escolhas, disciplina e transformação. Um convite para questionar hábitos e construir uma vida com mais propósito.",
+    "destaque": true,
+    "banner": "assets/banners/avidadoisporcentobanner.webp",
+    "capa": "assets/posters/avidadoisporcentocapa.webp",
+    "capaFallback": "assets/posters/vida-2-poster.svg",
+    "temporadas": [
+      {
+        "numero": 1,
+        "titulo": "Temporada 1",
+        "episodios": [
+          {
+            "numero": 1,
+            "titulo": "Episódio 001",
+            "descricao": "Decidi vir para o YouTube e falar sobre a verdade do NoFap. 1.599 dias",
+            "duracao": "11 min",
+            "youtubeId": "0LfDv8SSDIo"
+          },
+          {
+            "numero": 2,
+            "titulo": "Episódio 002",
+            "descricao": "Você tem essa sensação ao praticar NoFap? (hipnotizado). 1600 dias",
+            "duracao": "11 min",
+            "youtubeId": "9r_CyHLEn20"
+          },
+          {
+            "numero": 3,
+            "titulo": "Episódio 003",
+            "descricao": "O motivo de você recair no nofap (REVELADO.) 1.606 Dias",
+            "duracao": "12 min",
+            "youtubeId": "YILrb0x5FHE"
+          },
+          {
+            "numero": 4,
+            "titulo": "Episódio 004",
+            "descricao": "Eu tive 26 benefícios praticando nofap. 1.609 DIAS",
+            "duracao": "17 min",
+            "youtubeId": "-Sxw4Lr1f6A"
+          },
+          {
+            "numero": 5,
+            "titulo": "Episódio 005",
+            "descricao": "EU VOU PARAR DE PRATICAR NOFAP. 1621 DIAS.",
+            "duracao": "12 min",
+            "youtubeId": "vMTwprUadgQ"
+          },
+          {
+            "numero": 6,
+            "titulo": "Episódio 006",
+            "descricao": "CHEGUEI AOS 1.628 DIAS DE NOFAP FAZENDO ISSO CCC.",
+            "duracao": "16 min",
+            "youtubeId": "tR2bFqSnoSQ"
+          },
+          {
+            "numero": 7,
+            "titulo": "Episódio 007",
+            "descricao": "SE VOCÊ FAZ NOFAP E TOMA CAFÉ, CUIDADO. 15 DIAS SEM CAFÉ.",
+            "duracao": "17 min",
+            "youtubeId": "AhH-3a58bNI"
+          },
+          {
+            "numero": 8,
+            "titulo": "Episódio 008",
+            "descricao": "NENHUMA AUTORIDADE TE ENSINA SOBRE NOFAP 1.646 DIAS.",
+            "duracao": "15 min",
+            "youtubeId": "47toDk4Sx-c"
+          },
+          {
+            "numero": 9,
+            "titulo": "Episódio 009",
+            "descricao": "Eu tive uma mudança absurda na minha APARÊNCIA depois de praticar nofap. 1654 DIAS",
+            "duracao": "18 min",
+            "youtubeId": "VW2bbAOgsNE"
+          },
+          {
+            "numero": 10,
+            "titulo": "Episódio 010",
+            "descricao": "VOCÊ VAI FICAR POBRE. 1.663 DIAS NOFAP.",
+            "duracao": "17 min",
+            "youtubeId": "1cKxHAYkfVw"
+          },
+          {
+            "numero": 11,
+            "titulo": "Episódio 011",
+            "descricao": "ESSES 19 BIOHACKERS ME FIZERAM CHEGAR A 1.679 DIAS DE NOFAP.",
+            "duracao": "25 min",
+            "youtubeId": "tP-iPiFh9h4"
+          },
+          {
+            "numero": 12,
+            "titulo": "Episódio 012",
+            "descricao": "O que acontece nos PRIMEIROS 30 DIAS longe da pornografia. 1.690 NO FAP",
+            "duracao": "13 min",
+            "youtubeId": "kMwpNnZYqRk"
+          },
+          {
+            "numero": 13,
+            "titulo": "Episódio 013",
+            "descricao": "Esse video chegará até você na hora CERTA. 1.692 DIAS | NOFAP",
+            "duracao": "15 min",
+            "youtubeId": "ZmqKWZN4s0U"
+          },
+          {
+            "numero": 14,
+            "titulo": "Episódio 014",
+            "descricao": "Os poderes de Jesus e a Retenção Seminal. 1.694 Dias de Nofap",
+            "duracao": "17 min",
+            "youtubeId": "y8rm8X2vQ40"
+          },
+          {
+            "numero": 15,
+            "titulo": "Episódio 015",
+            "descricao": "MÁS - TURBAÇÃO é isso que você precisa entender. 1.702 dias de Nofap",
+            "duracao": "17 min",
+            "youtubeId": "aVkZcaSJ3so"
+          },
+          {
+            "numero": 16,
+            "titulo": "Episódio 016",
+            "descricao": "ESSE É O JOGO DO NOFAP 1.722 Dias.",
+            "duracao": "15 min",
+            "youtubeId": "BiRUuheBFOE"
+          },
+          {
+            "numero": 17,
+            "titulo": "Episódio 017",
+            "descricao": "RECAÍ NO NOFAP. 1.724 DIAS",
+            "duracao": "15 min",
+            "youtubeId": "Pufk-tCLsEM"
+          },
+          {
+            "numero": 18,
+            "titulo": "Episódio 018",
+            "descricao": "AS MULHERES AMAM ISSO. (HOMENS QUE SE MAST). 1.741 Dias",
+            "duracao": "14 min",
+            "youtubeId": "cQLAXlPW3JE"
+          },
+          {
+            "numero": 19,
+            "titulo": "Episódio 019",
+            "descricao": "DIA 1.742 DE NOFAP E A ESSA ALTURA DO CAMPEONATO ESTOU ARREPENDIDO",
+            "duracao": "7 min",
+            "youtubeId": "ic1jooq_pDI"
+          },
+          {
+            "numero": 20,
+            "titulo": "Episódio 020",
+            "descricao": "O MESMO OLHAR DE SOLDADOS EM GUERRA ESTÁ APARECENDO EM MULHERES ONLINE",
+            "duracao": "14 min",
+            "youtubeId": "9V3hiLOx6xM"
+          },
+          {
+            "numero": 21,
+            "titulo": "Episódio 021",
+            "descricao": "JOGUE FORA SEU CAFÉ (125 dias sem café e o NoFap mudou de nível)",
+            "duracao": "17 min",
+            "youtubeId": "dXYcsfEoJis"
+          },
+          {
+            "numero": 22,
+            "titulo": "Episódio 022",
+            "descricao": "Eles querem que você recaia no NOFAP. 1751 DIAS",
+            "duracao": "10 min",
+            "youtubeId": "gaYnpcpPoco"
+          },
+          {
+            "numero": 23,
+            "titulo": "Episódio 023",
+            "descricao": "Soldado, você foi programado. (Aqui começa a sua mudança no NoFap)",
+            "duracao": "12 min",
+            "youtubeId": "UXBCzCGWUWA"
+          },
+          {
+            "numero": 24,
+            "titulo": "Episódio 024",
+            "descricao": "ACONTECEU ISSO COM MINHA PRÓSTATA (depois de mais de 1.700 dias)",
+            "duracao": "14 min",
+            "youtubeId": "t1AhebqY25k"
+          },
+          {
+            "numero": 25,
+            "titulo": "Episódio 025",
+            "descricao": "O perigo da POLUÇÃO NOTURNA (veja se acontece com você) 1.755 Dias NoFap",
+            "duracao": "16 min",
+            "youtubeId": "Q0GCuFMFqPI"
+          },
+          {
+            "numero": 26,
+            "titulo": "Episódio 026",
+            "descricao": "Fiquei broxa? (Depois de +1.700 dias de NoFap)",
+            "duracao": "9 min",
+            "youtubeId": "OxKnZ7GkLdA"
+          },
+          {
+            "numero": 27,
+            "titulo": "Episódio 027",
+            "descricao": "Não compre nenhum curso de NoFap (eu vou te ensinar tudo)",
+            "duracao": "25 min",
+            "youtubeId": "tE97DjvUyME"
+          },
+          {
+            "numero": 28,
+            "titulo": "Episódio 028",
+            "descricao": "Essas 10 maldições seguirão (aqueles que não praticam NoFap)",
+            "duracao": "10 min",
+            "youtubeId": "irqMH2XScnM"
+          },
+          {
+            "numero": 29,
+            "titulo": "Episódio 029",
+            "descricao": "Eu anotei os meus 90 dias (REBOOT) de NOFAP e vou te contar tudo",
+            "duracao": "30 min",
+            "youtubeId": "oWves1c5lCo"
+          },
+          {
+            "numero": 30,
+            "titulo": "Episódio 030",
+            "descricao": "Sansão caiu... José venceu. A diferença estava no CONTROLE DA LIBIDO",
+            "duracao": "11 min",
+            "youtubeId": "fGnB8JRteXs"
+          },
+          {
+            "numero": 31,
+            "titulo": "Episódio 031",
+            "descricao": "NoFap + Minimalismo: O Combo que Transforma Qualquer Homem Fraco em Disciplinado.",
+            "duracao": "21 min",
+            "youtubeId": "vehR-6b9xKg"
+          },
+          {
+            "numero": 32,
+            "titulo": "Episódio 032",
+            "descricao": "Mentiram pra você? Magnetismo Pessoal no NoFap.",
+            "duracao": "15 min",
+            "youtubeId": "628w7tRRf2Q"
+          },
+          {
+            "numero": 33,
+            "titulo": "Episódio 033",
+            "descricao": "Descobri a Verdadeira Pílula do Filme Sem Limites (E Não É o Que Você Pensa) No fap",
+            "duracao": "14 min",
+            "youtubeId": "cv4OvM3wGAE"
+          },
+          {
+            "numero": 34,
+            "titulo": "Episódio 034",
+            "descricao": "Fim do canal? Eu também sou uma fraude no NoFap",
+            "duracao": "10 min",
+            "youtubeId": "n6MmHwqPA-I"
+          },
+          {
+            "numero": 35,
+            "titulo": "Episódio 035",
+            "descricao": "Fora do algoritmo. Apenas 1% dos homens vão assistir. PodcastNoFap 01",
+            "duracao": "27 min",
+            "youtubeId": "YRiprT0NI-8"
+          },
+          {
+            "numero": 36,
+            "titulo": "Episódio 036",
+            "descricao": "Esses motivos farão você começar a praticar Nofap",
+            "duracao": "3 min",
+            "youtubeId": "SvU4xlo7Vqc"
+          },
+          {
+            "numero": 37,
+            "titulo": "Episódio 037",
+            "descricao": "Depois desse conselho você nunca mais vai recair",
+            "duracao": "3 min",
+            "youtubeId": "Rt4DofZKlJ0"
+          },
+          {
+            "numero": 38,
+            "titulo": "Episódio 038",
+            "descricao": "Os 5 efeitos 'obscuros' do NoFap que não te contam",
+            "duracao": "15 min",
+            "youtubeId": "jHhiTCG-9RI"
+          },
+          {
+            "numero": 39,
+            "titulo": "Episódio 039",
+            "descricao": "Eu só consegui 1.779 dias porque faço essas 5 práticas de transmutação no NoFap",
+            "duracao": "14 min",
+            "youtubeId": "UrbjD0QJmC4"
+          },
+          {
+            "numero": 40,
+            "titulo": "Episódio 040",
+            "descricao": "Com NoFap eu só faço 2 refeições por dia",
+            "duracao": "14 min",
+            "youtubeId": "gWp4bF3b8oA"
+          },
+          {
+            "numero": 41,
+            "titulo": "Episódio 041",
+            "descricao": "Hoje a pornografia não tem mais nenhum efeito sobre mim (Como chegar nesse nível?)",
+            "duracao": "17 min",
+            "youtubeId": "M2b7pw7r0z4"
+          },
+          {
+            "numero": 42,
+            "titulo": "Episódio 042",
+            "descricao": "A Lua Está Fazendo Você Recaír no NoFap (Ninguém Te Contou Isso)",
+            "duracao": "20 min",
+            "youtubeId": "hfwfqHuH8A4"
+          },
+          {
+            "numero": 43,
+            "titulo": "Episódio 043",
+            "descricao": "Como sobreviver até 2030 com a retenção seminal (eles não querem que você chegue)",
+            "duracao": "10 min",
+            "youtubeId": "c3wVlLwv774"
+          },
+          {
+            "numero": 44,
+            "titulo": "Episódio 044",
+            "descricao": "Chega! Vou Sumir das Redes por 6 Meses (Monk Mode)",
+            "duracao": "13 min",
+            "youtubeId": "8deNmke0S_o"
+          },
+          {
+            "numero": 45,
+            "titulo": "Episódio 045",
+            "descricao": "Conversei com um FUNCIONÁRIO de Only F. (o que ele revelou é assustador)",
+            "duracao": "9 min",
+            "youtubeId": "uWfeHWenwIA"
+          },
+          {
+            "numero": 46,
+            "titulo": "Episódio 046",
+            "descricao": "Monk Mode: O Que Acontece com Seu Cérebro em 72 Horas (loucura)",
+            "duracao": "12 min",
+            "youtubeId": "po1CQmnDQQ0"
+          },
+          {
+            "numero": 47,
+            "titulo": "Episódio 047",
+            "descricao": "Se Você Ainda Não Casou, Talvez Nunca Vá Casar Mesmo...",
+            "duracao": "12 min",
+            "youtubeId": "E688OHqdaB4"
+          },
+          {
+            "numero": 48,
+            "titulo": "Episódio 048",
+            "descricao": "E se você parasse de se masturbar? (Eu fiquei 5 anos) No FAP",
+            "duracao": "10 min",
+            "youtubeId": "EzZiR4_xGGc"
+          },
+          {
+            "numero": 49,
+            "titulo": "Episódio 049",
+            "descricao": "As 4 Modalidades do NoFap que Podem Transformar Sua Vida (a 4ª é a mais poderosa)",
+            "duracao": "18 min",
+            "youtubeId": "ucW4M8JCbQo"
+          },
+          {
+            "numero": 50,
+            "titulo": "Episódio 050",
+            "descricao": "De Tímido a Magnético: Como o Neurofap Mudou Minha Vida! (Teste em você)",
+            "duracao": "17 min",
+            "youtubeId": "27yDcr6DeME"
+          },
+          {
+            "numero": 51,
+            "titulo": "Episódio 051",
+            "descricao": "Felca revelou o que ninguém tem coragem de falar sobre a pornografia (adultização)",
+            "duracao": "11 min",
+            "youtubeId": "ljt2Ije3Ius"
+          },
+          {
+            "numero": 52,
+            "titulo": "Episódio 052",
+            "descricao": "A dica mais estranha que te impede de recair no NoFap (aplique em 3 segundos)",
+            "duracao": "24 min",
+            "youtubeId": "dBW-AeCWyQk"
+          },
+          {
+            "numero": 53,
+            "titulo": "Episódio 053",
+            "descricao": "O Único Benefício que Eu Tive Assistindo Pornografia (e é benefício mesmo)",
+            "duracao": "26 min",
+            "youtubeId": "Z-s65nN0lbw"
+          },
+          {
+            "numero": 54,
+            "titulo": "Episódio 054",
+            "descricao": "Como Jesus venceria a pornografia hoje (ele deixou códigos)",
+            "duracao": "26 min",
+            "youtubeId": "8iYS3QOuN1M"
+          },
+          {
+            "numero": 55,
+            "titulo": "Episódio 055",
+            "descricao": "Por que o NoFap pode acabar te destruindo (é isso mesmo que você leu) (7 perigos)",
+            "duracao": "25 min",
+            "youtubeId": "W5seZz1zSgo"
+          },
+          {
+            "numero": 56,
+            "titulo": "Episódio 056",
+            "descricao": "A Bíblia tentou nos avisar sobre o NoFap (e o sistema escondeu)",
+            "duracao": "22 min",
+            "youtubeId": "SOghDfi_1II"
+          },
+          {
+            "numero": 57,
+            "titulo": "Episódio 057",
+            "descricao": "Transmutar energia sexual é impossível no Nofap [até você fazer isso]",
+            "duracao": "31 min",
+            "youtubeId": "UAOhoiuemtM"
+          },
+          {
+            "numero": 58,
+            "titulo": "Episódio 058",
+            "descricao": "NoFap | Como criar AUTOCONFIANÇA (códigos de Desbloqueio)",
+            "duracao": "31 min",
+            "youtubeId": "jJdDLBEOerQ"
+          },
+          {
+            "numero": 59,
+            "titulo": "Episódio 059",
+            "descricao": "Eu nem queria contar isso (mas é preciso). A verdade sobre o NoFap",
+            "duracao": "21 min",
+            "youtubeId": "irNI6C3-vZY"
+          },
+          {
+            "numero": 60,
+            "titulo": "Episódio 060",
+            "descricao": "A vida dos 2%",
+            "duracao": "18 min",
+            "youtubeId": "g-sePuAoYjE"
+          },
+          {
+            "numero": 61,
+            "titulo": "Episódio 061",
+            "descricao": "O que a pornografia está fazendo com a geração Z",
+            "duracao": "16 min",
+            "youtubeId": "NOQ9eIP1n5Y"
+          },
+          {
+            "numero": 62,
+            "titulo": "Episódio 062",
+            "descricao": "O SEGREDO DOS 2%: Como avançar 10 anos em 1 (NoFap)",
+            "duracao": "21 min",
+            "youtubeId": "a3RR0ckJGrU"
+          },
+          {
+            "numero": 63,
+            "titulo": "Episódio 063",
+            "descricao": "NoFap September é uma mentira? (Veja até o final)",
+            "duracao": "14 min",
+            "youtubeId": "-Q_NLuH1Uf4"
+          },
+          {
+            "numero": 64,
+            "titulo": "Episódio 064",
+            "descricao": "Pare de Ser Bonzinho Se Quer Vencer a Pornografia. (Isso vai doer)",
+            "duracao": "18 min",
+            "youtubeId": "IzF338BbpcE"
+          },
+          {
+            "numero": 65,
+            "titulo": "Episódio 065",
+            "descricao": "EU FIQUEI 1.834 DIAS SEM GOZ@R E DESCOBRI UM MÉTODO INFALÍVEL",
+            "duracao": "21 min",
+            "youtubeId": "t81Omabf-aw"
+          },
+          {
+            "numero": 66,
+            "titulo": "Episódio 066",
+            "descricao": "EU DESCOBRI QUE A P@RN@GRAFI@ DESTRUIU MINHA DOPAMINA",
+            "duracao": "17 min",
+            "youtubeId": "lT-1T2Funx4"
+          },
+          {
+            "numero": 67,
+            "titulo": "Episódio 067",
+            "descricao": "EU RESPONDI AS PERGUNTAS MAIS POLÊMICAS DO NOFAP (e choquei a galera)",
+            "duracao": "26 min",
+            "youtubeId": "MJJueukDUMg"
+          },
+          {
+            "numero": 68,
+            "titulo": "Episódio 068",
+            "descricao": "A TÉCNICA DE LAVAGEM CEREBRAL QUE ME DEIXOU 1.837 DIAS SEM M@STURB@Ç@O",
+            "duracao": "32 min",
+            "youtubeId": "Brb4QgLAZH4"
+          },
+          {
+            "numero": 69,
+            "titulo": "Episódio 069",
+            "descricao": "EU ENCONTREI ESSE DETALHE em Pense e Enriqueça... e mudou a forma como vejo o Sexo e a Riqueza",
+            "duracao": "22 min",
+            "youtubeId": "0XLm8L8gqsc"
+          },
+          {
+            "numero": 70,
+            "titulo": "Episódio 070",
+            "descricao": "CONVERSEI COM A PORNOGR@FI@ (E PERGUNTEI COMO ELA TE CONTROLA)",
+            "duracao": "29 min",
+            "youtubeId": "l5kqAHbV-lQ"
+          },
+          {
+            "numero": 71,
+            "titulo": "Episódio 071",
+            "descricao": "O Maldito Segredo que Te Torna Repelente para Elas",
+            "duracao": "27 min",
+            "youtubeId": "1UwhNVR0kt4"
+          },
+          {
+            "numero": 72,
+            "titulo": "Episódio 072",
+            "descricao": "NoFap dia 1.843: É isso que está acontecendo comigo",
+            "duracao": "27 min",
+            "youtubeId": "3va1TCb2F20"
+          },
+          {
+            "numero": 73,
+            "titulo": "Episódio 073",
+            "descricao": "Você precisa praticar NoFap Antes de 2030 (urgente)",
+            "duracao": "27 min",
+            "youtubeId": "41PSgaJEwDU"
+          },
+          {
+            "numero": 74,
+            "titulo": "Episódio 074",
+            "descricao": "Respondi às críticas de médicos e psicólogos sobre o NoFap (mentirosos)",
+            "duracao": "33 min",
+            "youtubeId": "kwnPLQZFjYg"
+          },
+          {
+            "numero": 75,
+            "titulo": "Episódio 075",
+            "descricao": "1 Homem Sem Pornografia VS 30 Viciados – A Verdade Chocante",
+            "duracao": "34 min",
+            "youtubeId": "MYF-bKTrrHw"
+          },
+          {
+            "numero": 76,
+            "titulo": "Episódio 076",
+            "descricao": "Brainrot & Pornografia – A Combinação Que Está Matando a Sua Mente",
+            "duracao": "26 min",
+            "youtubeId": "Nmgk7iuaw9w"
+          },
+          {
+            "numero": 77,
+            "titulo": "Episódio 077",
+            "descricao": "Se você e ela assistem pornografia – Estejam preparados para se separarem (AVISO)",
+            "duracao": "29 min",
+            "youtubeId": "0SEjXQqlQEg"
+          },
+          {
+            "numero": 78,
+            "titulo": "Episódio 078",
+            "descricao": "POR QUE MILHÕES DE HOMENS NÃO TR@NSAM SEM TADALAFILA (CRISE)",
+            "duracao": "22 min",
+            "youtubeId": "3j5y_vMYccI"
+          },
+          {
+            "numero": 79,
+            "titulo": "Episódio 079",
+            "descricao": "O fim do Instagram (vou excluir minha conta)",
+            "duracao": "19 min",
+            "youtubeId": "E6zpcH9U9_I"
+          },
+          {
+            "numero": 80,
+            "titulo": "Episódio 080",
+            "descricao": "Ouça esse áudio todos os Dias – Transforme-se em 21 Dias (Não conte a ninguém)",
+            "duracao": "10 min",
+            "youtubeId": "fjeOygWeX78"
+          },
+          {
+            "numero": 81,
+            "titulo": "Episódio 081",
+            "descricao": "EU MEDI A MINHA TESTOSTERONA DEPOIS DE 5 ANOS DE NOFAP (susto)",
+            "duracao": "25 min",
+            "youtubeId": "5fOZWwSnoAo"
+          },
+          {
+            "numero": 82,
+            "titulo": "Episódio 082",
+            "descricao": "ENERGIA INFINITA (Assista até o fim)",
+            "duracao": "17 min",
+            "youtubeId": "iAmYOQmTJkU"
+          },
+          {
+            "numero": 83,
+            "titulo": "Episódio 083",
+            "descricao": "Como é a vida de quem não goz@",
+            "duracao": "23 min",
+            "youtubeId": "DDTqZKElK1A"
+          },
+          {
+            "numero": 84,
+            "titulo": "Episódio 084",
+            "descricao": "A Matrix quer seu sêmen",
+            "duracao": "24 min",
+            "youtubeId": "SkmKm1FMUJY"
+          },
+          {
+            "numero": 85,
+            "titulo": "Episódio 085",
+            "descricao": "Protocolo RECARGA - o que fazer imediatamente após uma recaída",
+            "duracao": "25 min",
+            "youtubeId": "edW60BTq9ME"
+          },
+          {
+            "numero": 86,
+            "titulo": "Episódio 086",
+            "descricao": "Você não foi criado para goz@r (Matrix)",
+            "duracao": "21 min",
+            "youtubeId": "i8sMhwPCMN4"
+          },
+          {
+            "numero": 87,
+            "titulo": "Episódio 087",
+            "descricao": "O livro proibido que me fez praticar Retenção Seminal (ele elimina a Matrix)",
+            "duracao": "24 min",
+            "youtubeId": "M3Z9BfKdqZA"
+          },
+          {
+            "numero": 88,
+            "titulo": "Episódio 088",
+            "descricao": "Seu testículo vale 4 milhões de euros (a Matrix quer ele)",
+            "duracao": "22 min",
+            "youtubeId": "KSGpYWgIHzc"
+          },
+          {
+            "numero": 89,
+            "titulo": "Episódio 089",
+            "descricao": "Pare de Goz@r e o Espelho Vai Começar a Te Respeitar",
+            "duracao": "24 min",
+            "youtubeId": "vrR5p9GaqNg"
+          },
+          {
+            "numero": 90,
+            "titulo": "Episódio 090",
+            "descricao": "Pare de Goz@r e Você Vai Assustar as Mulheres",
+            "duracao": "27 min",
+            "youtubeId": "U05un0hRRuo"
+          },
+          {
+            "numero": 91,
+            "titulo": "Episódio 091",
+            "descricao": "Pare de Goz@r e Você Vai Ficar Inteligente Demais",
+            "duracao": "31 min",
+            "youtubeId": "iGF9XDQiCBU"
+          },
+          {
+            "numero": 92,
+            "titulo": "Episódio 092",
+            "descricao": "Pare de Goz@r antes de 2026 (Alerta)",
+            "duracao": "20 min",
+            "youtubeId": "pwGufT5I8b0"
+          },
+          {
+            "numero": 93,
+            "titulo": "Episódio 093",
+            "descricao": "\"Pare de Goz@r\" A DURA VERDADE SOBRE A RETENÇÃO SEMINAL",
+            "duracao": "32 min",
+            "youtubeId": "x62K6TGssu4"
+          },
+          {
+            "numero": 94,
+            "titulo": "Episódio 094",
+            "descricao": "TOME SOL NAS BOLAS",
+            "duracao": "26 min",
+            "youtubeId": "1iJzzBnVHm8"
+          },
+          {
+            "numero": 95,
+            "titulo": "Episódio 095",
+            "descricao": "Pare de Goz@r e vire o Leonardo DiCaprio (GLOW UP)",
+            "duracao": "27 min",
+            "youtubeId": "PBOsmjT_R7k"
+          },
+          {
+            "numero": 96,
+            "titulo": "Episódio 096",
+            "descricao": "Pare de Goz@r, igual o Elon Musk (a verdade por traz da genialidade)",
+            "duracao": "30 min",
+            "youtubeId": "p-29vf2PyR4"
+          },
+          {
+            "numero": 97,
+            "titulo": "Episódio 097",
+            "descricao": "Pare de Goz@r por 24h (a ciência não quer que você saiba)",
+            "duracao": "15 min",
+            "youtubeId": "lkWr4aD8yBc"
+          },
+          {
+            "numero": 98,
+            "titulo": "Episódio 098",
+            "descricao": "Parei de Goz@r e me l@skei (cuidado com a Retenção Seminal)",
+            "duracao": "20 min",
+            "youtubeId": "96bf13cgnl0"
+          },
+          {
+            "numero": 99,
+            "titulo": "Episódio 099",
+            "descricao": "Pare de Goz@r: Um grande erro que cometi (confissão)",
+            "duracao": "24 min",
+            "youtubeId": "ztm-8WUY1nQ"
+          },
+          {
+            "numero": 100,
+            "titulo": "Episódio 100",
+            "descricao": "Pare de Goz@ar e atraia Disciplina Riqueza e Sabedoria",
+            "duracao": "27 min",
+            "youtubeId": "Zw7VYZhcNps"
+          },
+          {
+            "numero": 101,
+            "titulo": "Episódio 101",
+            "descricao": "Pare de Goz@r, as mulheres não querem que você aprenda isso (NÃO IGNORE)",
+            "duracao": "25 min",
+            "youtubeId": "3FXT97roLf8"
+          },
+          {
+            "numero": 102,
+            "titulo": "Episódio 102",
+            "descricao": "Nunca Goz3 em uma Segunda feira (Truque da Matrix)",
+            "duracao": "22 min",
+            "youtubeId": "zlQLlaXD_mI"
+          },
+          {
+            "numero": 103,
+            "titulo": "Episódio 103",
+            "descricao": "Eu não goz00 há anos — e tenho 15 hábitos estranhos",
+            "duracao": "32 min",
+            "youtubeId": "xcMH5ID4qOc"
+          },
+          {
+            "numero": 104,
+            "titulo": "Episódio 104",
+            "descricao": "Depois de 7 meses Recaí no café... (mas transformei em poder)",
+            "duracao": "29 min",
+            "youtubeId": "0kX7_PBIhFg"
+          },
+          {
+            "numero": 105,
+            "titulo": "Episódio 105",
+            "descricao": "Eu não goz00 a anos, mas não recomendo à todos (cuidado)",
+            "duracao": "30 min",
+            "youtubeId": "xV_LXeilG04"
+          },
+          {
+            "numero": 106,
+            "titulo": "Episódio 106",
+            "descricao": "Eu parei de goz@r — E minha ansiedade desapareceu em 30 dias",
+            "duracao": "27 min",
+            "youtubeId": "Muh4KJlK-w8"
+          },
+          {
+            "numero": 107,
+            "titulo": "Episódio 107",
+            "descricao": "12 anos em Retenção Seminal — o que acontece com o homem?",
+            "duracao": "32 min",
+            "youtubeId": "tu0LiejVynY"
+          },
+          {
+            "numero": 108,
+            "titulo": "Episódio 108",
+            "descricao": "A Maior AULA Sobre Retenção Seminal da Internet (15 Perguntas Essenciais)",
+            "duracao": "37 min",
+            "youtubeId": "nWLTA51UIr4"
+          },
+          {
+            "numero": 109,
+            "titulo": "Episódio 109",
+            "descricao": "Faz 5 anos que parei de goz@r e aconteceu o que eles temiam (veja até o final)",
+            "duracao": "28 min",
+            "youtubeId": "-cCvIsakuAA"
+          },
+          {
+            "numero": 110,
+            "titulo": "Episódio 110",
+            "descricao": "Pare de Goz@r e ela vai te mandar mensagem. [Me agradeça]",
+            "duracao": "31 min",
+            "youtubeId": "xggKRo9DhEA"
+          },
+          {
+            "numero": 111,
+            "titulo": "Episódio 111",
+            "descricao": "O que acontece nos PRIMEIROS 90 dias LONGE DA PORNOGRAFIA. 1.918 NO FAP",
+            "duracao": "34 min",
+            "youtubeId": "83Y9ZxUHUDE"
+          },
+          {
+            "numero": 112,
+            "titulo": "Episódio 112",
+            "descricao": "Pare de Goz@r e comece a farmar AURA",
+            "duracao": "38 min",
+            "youtubeId": "wGCfdabwjsg"
+          },
+          {
+            "numero": 113,
+            "titulo": "Episódio 113",
+            "descricao": "Nofap atrai muitas mulheres (EFEITO COLATERAL)",
+            "duracao": "32 min",
+            "youtubeId": "Hlw1va20uUo"
+          },
+          {
+            "numero": 114,
+            "titulo": "Episódio 114",
+            "descricao": "Como parei com a pornografia e voltei ao modo analógico. 1.921 NO FAP",
+            "duracao": "40 min",
+            "youtubeId": "KnbpbYcSR2U"
+          },
+          {
+            "numero": 115,
+            "titulo": "Episódio 115",
+            "descricao": "7 Mulheres implorando por você? (Inevitável) NO FAP",
+            "duracao": "36 min",
+            "youtubeId": "W7UTzrgnmmc"
+          },
+          {
+            "numero": 116,
+            "titulo": "Episódio 116",
+            "descricao": "Dessexualizar sua Mente vai te dar poderes. (Teste já) NO FAP",
+            "duracao": "40 min",
+            "youtubeId": "wPOj_2Xi5U8"
+          },
+          {
+            "numero": 117,
+            "titulo": "Episódio 117",
+            "descricao": "Em Retenção Seminal 90% dos seus PROBLEMAS NÃO EXISTEM",
+            "duracao": "38 min",
+            "youtubeId": "UIe2uzd_2dA"
+          },
+          {
+            "numero": 118,
+            "titulo": "Episódio 118",
+            "descricao": "ESSE INFLUENCIADOR DE +1Mi FALOU ISSO DE MIM (Absurdo)",
+            "duracao": "25 min",
+            "youtubeId": "liDtH121KMA"
+          },
+          {
+            "numero": 119,
+            "titulo": "Episódio 119",
+            "descricao": "ESSE INFLUENCIADOR NÃO SABE O QUE FALA (Conselho absurdo)",
+            "duracao": "32 min",
+            "youtubeId": "UjQ_fNRTZ2M"
+          },
+          {
+            "numero": 120,
+            "titulo": "Episódio 120",
+            "descricao": "Essa Dra é GO FAP (Eu Reagi ao vídeo dela)",
+            "duracao": "27 min",
+            "youtubeId": "yH_UHzUbKBE"
+          },
+          {
+            "numero": 121,
+            "titulo": "Episódio 121",
+            "descricao": "Se não vencer o 5 contra 1 você vai ser corno. (Presenciei ao vivo)",
+            "duracao": "24 min",
+            "youtubeId": "Qsp5swsjFlM"
+          },
+          {
+            "numero": 122,
+            "titulo": "Episódio 122",
+            "descricao": "2026 VAI TE QUEBRAR (se você continuar goz@ndo como um idiota)",
+            "duracao": "26 min",
+            "youtubeId": "n8K1IwdhVVE"
+          },
+          {
+            "numero": 123,
+            "titulo": "Episódio 123",
+            "descricao": "A TENTAÇÃO QUE QUASE ME FEZ CAIR (NOFAP NA ACADEMIA)",
+            "duracao": "27 min",
+            "youtubeId": "q92PGNXNtzo"
+          },
+          {
+            "numero": 124,
+            "titulo": "Episódio 124",
+            "descricao": "O Feminino só respeita saco cheio. (Retenção Seminal)",
+            "duracao": "29 min",
+            "youtubeId": "mml1ire2ITc"
+          },
+          {
+            "numero": 125,
+            "titulo": "Episódio 125",
+            "descricao": "O famoso espanta tudo (mulher, dinheiro, sorte)",
+            "duracao": "25 min",
+            "youtubeId": "VM1bQe4Txcs"
+          },
+          {
+            "numero": 126,
+            "titulo": "Episódio 126",
+            "descricao": "RETENÇÃO SEMINAL - Se você pratica, está correndo perigo. (Urgente)",
+            "duracao": "28 min",
+            "youtubeId": "Di3uCoV_oSQ"
+          },
+          {
+            "numero": 127,
+            "titulo": "Episódio 127",
+            "descricao": "Efeito Gentleman em 30 Dias de Retenção Seminal. (Atração)",
+            "duracao": "28 min",
+            "youtubeId": "IYiMahZwLOg"
+          },
+          {
+            "numero": 128,
+            "titulo": "Episódio 128",
+            "descricao": "O MAIOR ERRO DO NEYMAR FOI NÃO PRATICAR RETENÇÃO SEMINAL. (a falha do gênio)",
+            "duracao": "31 min",
+            "youtubeId": "6cjeb5jHRXI"
+          },
+          {
+            "numero": 129,
+            "titulo": "Episódio 129",
+            "descricao": "EU NÃO GOOZO E NÃO OUÇO MÚSICA (estou vivendo?)",
+            "duracao": "32 min",
+            "youtubeId": "-VekHcCdjPQ"
+          },
+          {
+            "numero": 130,
+            "titulo": "Episódio 130",
+            "descricao": "Não Goz3 em 2026 e IRÁ ACONTECER ESSAS 10 COISAS com você (NoFap)",
+            "duracao": "28 min",
+            "youtubeId": "_cT8YI6ZgfE"
+          },
+          {
+            "numero": 131,
+            "titulo": "Episódio 131",
+            "descricao": "VOCÊ ESTÁ USANDO O SEU TESÃO ERRADO (Evite esse Erro Agora)",
+            "duracao": "31 min",
+            "youtubeId": "28sAmo3qVeI"
+          },
+          {
+            "numero": 132,
+            "titulo": "Episódio 132",
+            "descricao": "Essa técnica ATIVARÁ SEUS PODERES usando a Retenção Seminal.(Segredo Revelado)",
+            "duracao": "41 min",
+            "youtubeId": "oXaToloi2R8"
+          },
+          {
+            "numero": 133,
+            "titulo": "Episódio 133",
+            "descricao": "A Retenção Seminal te transformará em um Guerreiro no Jardim",
+            "duracao": "28 min",
+            "youtubeId": "ogOIr3EODfM"
+          },
+          {
+            "numero": 134,
+            "titulo": "Episódio 134",
+            "descricao": "NÃO OLHE PARA ELAS E PARE DE GOZ@R (Retenção Seminal)",
+            "duracao": "33 min",
+            "youtubeId": "BIp2C_z7X68"
+          },
+          {
+            "numero": 135,
+            "titulo": "Episódio 135",
+            "descricao": "ELAS NÃO TE QUEREM PORQUE ESTÃO VICIADAS EM PORNOGRAFIA (Retenção Seminal)",
+            "duracao": "33 min",
+            "youtubeId": "w8q1pElC84g"
+          },
+          {
+            "numero": 136,
+            "titulo": "Episódio 136",
+            "descricao": "NOFAP: EDGING PARECE SER UM BOM ALIADO",
+            "duracao": "34 min",
+            "youtubeId": "8cs1h7NmFQc"
+          },
+          {
+            "numero": 137,
+            "titulo": "Episódio 137",
+            "descricao": "JÁ FAZEM 5 ANOS QUE NÃO ACORDO MOLHADO - POLUÇÃO NOTURNA",
+            "duracao": "38 min",
+            "youtubeId": "MXR7RSsp68M"
+          },
+          {
+            "numero": 138,
+            "titulo": "Episódio 138",
+            "descricao": "Elas querem que você Goz3 (isso é loucura)",
+            "duracao": "33 min",
+            "youtubeId": "M7-d-KbCJoA"
+          },
+          {
+            "numero": 139,
+            "titulo": "Episódio 139",
+            "descricao": "A TÉCNICA MAIS IDIOTA QUE VAI RESETAR SEU CÉREBRO DA PORNOGRAFIA",
+            "duracao": "33 min",
+            "youtubeId": "Owed7H2T7Co"
+          },
+          {
+            "numero": 140,
+            "titulo": "Episódio 140",
+            "descricao": "O fim da pornografia é isso que ocorreu no BBB",
+            "duracao": "32 min",
+            "youtubeId": "V0TqdGcIPd4"
+          },
+          {
+            "numero": 141,
+            "titulo": "Episódio 141",
+            "descricao": "Cuidado com A FASE mais difícil da Retenção Seminal (o teste final)",
+            "duracao": "24 min",
+            "youtubeId": "hT2qc37eLcY"
+          },
+          {
+            "numero": 142,
+            "titulo": "Episódio 142",
+            "descricao": "Elas só precisam que você Goz3 e será o fim (Está na Bíblia)",
+            "duracao": "31 min",
+            "youtubeId": "QSmWP-9w-2E"
+          },
+          {
+            "numero": 143,
+            "titulo": "Episódio 143",
+            "descricao": "Eu larguei a CLT depois que comecei a praticar Retenção Seminal",
+            "duracao": "28 min",
+            "youtubeId": "t3iOLiQCoWA"
+          },
+          {
+            "numero": 144,
+            "titulo": "Episódio 144",
+            "descricao": "Os Poderes dos Gênios e a Retenção Seminal. 1.982 dias",
+            "duracao": "33 min",
+            "youtubeId": "Sx0xB6Doa0o"
+          },
+          {
+            "numero": 145,
+            "titulo": "Episódio 145",
+            "descricao": "Esse tipo de mulher vai aparecer quando você estiver em Nofap/Retenção Seminal",
+            "duracao": "31 min",
+            "youtubeId": "lP_r9N2gbTc"
+          },
+          {
+            "numero": 146,
+            "titulo": "Episódio 146",
+            "descricao": "HACK ANTI PORNOGRAFIA PROIBIDO PELA ELITE (antiético)",
+            "duracao": "30 min",
+            "youtubeId": "a6V0dA58-E4"
+          },
+          {
+            "numero": 147,
+            "titulo": "Episódio 147",
+            "descricao": "O PORQUÊ A MASTURBAÇÃO FAZ MAL (EXPLICAÇÃO ASSUSTADORA)",
+            "duracao": "30 min",
+            "youtubeId": "9_L7NLaimVY"
+          },
+          {
+            "numero": 148,
+            "titulo": "Episódio 148",
+            "descricao": "Como parar com as Recaídas Seguidas na Pornografia | Retenção Seminal",
+            "duracao": "27 min",
+            "youtubeId": "MN1dCmz_-6I"
+          },
+          {
+            "numero": 149,
+            "titulo": "Episódio 149",
+            "descricao": "Epstein tinha 142 de testosterona (Retenção de Sêmen)",
+            "duracao": "21 min",
+            "youtubeId": "xCyFOJRYFoI"
+          },
+          {
+            "numero": 150,
+            "titulo": "Episódio 150",
+            "descricao": "Carnaval é um Portal para o INF3RNO (Retenção de Sêmen)",
+            "duracao": "26 min",
+            "youtubeId": "1CbkR6qRWIw"
+          },
+          {
+            "numero": 151,
+            "titulo": "Episódio 151",
+            "descricao": "OS 7 NÍVEIS DA RETENÇÃO SEMINAL (os 6° e 7° são absurdos)",
+            "duracao": "42 min",
+            "youtubeId": "EzyAEqD_0QM"
+          },
+          {
+            "numero": 152,
+            "titulo": "Episódio 152",
+            "descricao": "DESAPRENDA TUDO QUE VOCÊ APRENDEU SOBRE S3X0 (14 conselhos)",
+            "duracao": "40 min",
+            "youtubeId": "wTljF82tnwM"
+          },
+          {
+            "numero": 153,
+            "titulo": "Episódio 153",
+            "descricao": "Infelizmente eu tive esses 15 EFEITOS COLATERAIS após muitos anos de Retenção de Sêmen",
+            "duracao": "31 min",
+            "youtubeId": "ceCjTtGbaLg"
+          },
+          {
+            "numero": 154,
+            "titulo": "Episódio 154",
+            "descricao": "Nofap não funciona e eu explico o porquê (me desculpe)",
+            "duracao": "32 min",
+            "youtubeId": "aZLeSU9-4PM"
+          },
+          {
+            "numero": 155,
+            "titulo": "Episódio 155",
+            "descricao": "VÍDEOS DE 2020 QUANDO EU ESTAVA COM 30 DIAS DE NOFAP (VÍDEO RARO)",
+            "duracao": "21 min",
+            "youtubeId": "xs4QDTqTCrc"
+          },
+          {
+            "numero": 156,
+            "titulo": "Episódio 156",
+            "descricao": "PARE DE GOZ@R E DESBLOQUEIE SEU ALTER EGO PRIME. (Assustador)",
+            "duracao": "34 min",
+            "youtubeId": "8vLduFZBa0c"
+          },
+          {
+            "numero": 157,
+            "titulo": "Episódio 157",
+            "descricao": "O Segredo Sexu4l Antigo Que Foi Escondido dos Homens Modernos (Retenção de Sêmen)",
+            "duracao": "39 min",
+            "youtubeId": "DbHmFiJ6NRA"
+          },
+          {
+            "numero": 158,
+            "titulo": "Episódio 158",
+            "descricao": "NoFap me deixou CARECA e agora?",
+            "duracao": "24 min",
+            "youtubeId": "lRC3gThALzA"
+          },
+          {
+            "numero": 159,
+            "titulo": "Episódio 159",
+            "descricao": "RECOMEÇANDO APÓS A RECAÍDA.",
+            "duracao": "34 min",
+            "youtubeId": "4Jo0AHwFlN4"
+          },
+          {
+            "numero": 160,
+            "titulo": "Episódio 160",
+            "descricao": "SE VOCÊ ACORDA DURO, CUIDADO!",
+            "duracao": "30 min",
+            "youtubeId": "hhy-VOoY9PI"
+          },
+          {
+            "numero": 161,
+            "titulo": "Episódio 161",
+            "descricao": "Eu preciso me Retratar",
+            "duracao": "26 min",
+            "youtubeId": "LTeOeirxqis"
+          },
+          {
+            "numero": 162,
+            "titulo": "Episódio 162",
+            "descricao": "O Experimento Que Eles Esperam Que Você Nunca Complete (90 Dias) Sublimação de Sêmen",
+            "duracao": "40 min",
+            "youtubeId": "LlnPDJpVUu4"
+          },
+          {
+            "numero": 163,
+            "titulo": "Episódio 163",
+            "descricao": "O BRASIL entrará em guerra. Pare de Goz@r",
+            "duracao": "35 min",
+            "youtubeId": "-HmHfEYy2Ec"
+          },
+          {
+            "numero": 164,
+            "titulo": "Episódio 164",
+            "descricao": "Antes Que Tudo Acabe, Você Precisa Entender Isso",
+            "duracao": "27 min",
+            "youtubeId": "SrjXl7RJY9I"
+          },
+          {
+            "numero": 165,
+            "titulo": "Episódio 165",
+            "descricao": "Por Que Homens Fracos Odeiam Retenção Seminal?",
+            "duracao": "34 min",
+            "youtubeId": "f0ISnM_kbh0"
+          },
+          {
+            "numero": 166,
+            "titulo": "Episódio 166",
+            "descricao": "Seu Espelho está TENTANDO TE AVISAR | Sublimação do Sêmen",
+            "duracao": "33 min",
+            "youtubeId": "OEGRr3_SAnE"
+          },
+          {
+            "numero": 167,
+            "titulo": "Episódio 167",
+            "descricao": "Eles(as) NÃO gostam quando você para de ESVAZIAR (cuidado)",
+            "duracao": "33 min",
+            "youtubeId": "D6AN_2n-bVQ"
+          },
+          {
+            "numero": 168,
+            "titulo": "Episódio 168",
+            "descricao": "POTENCIALIZE a Retenção Seminal",
+            "duracao": "38 min",
+            "youtubeId": "xFAYKqqB_-A"
+          },
+          {
+            "numero": 169,
+            "titulo": "Episódio 169",
+            "descricao": "Retenção Seminal te fará um Cavalo Selvagem",
+            "duracao": "28 min",
+            "youtubeId": "Etr4p_OfZbA"
+          },
+          {
+            "numero": 170,
+            "titulo": "Episódio 170",
+            "descricao": "EM RETENÇÃO SEMINAL Elas vão te mandar mensagem todo dia",
+            "duracao": "28 min",
+            "youtubeId": "PrqyzdFtFyo"
+          },
+          {
+            "numero": 171,
+            "titulo": "Episódio 171",
+            "descricao": "Se você quer DOMINAR A RETENÇÃO Seminal, grave estas 15 regras",
+            "duracao": "42 min",
+            "youtubeId": "pjV0FkJxhHM"
+          },
+          {
+            "numero": 172,
+            "titulo": "Episódio 172",
+            "descricao": "EM RETENÇÃO SEMINAL Você vai atrair mulheres naturalmente... e vai parar de se importar",
+            "duracao": "32 min",
+            "youtubeId": "4Y2-LfiXQns"
+          },
+          {
+            "numero": 173,
+            "titulo": "Episódio 173",
+            "descricao": "Em retenção Seminal: FUJA DE MULHER CASADA",
+            "duracao": "34 min",
+            "youtubeId": "P7sbN6exBgY"
+          },
+          {
+            "numero": 174,
+            "titulo": "Episódio 174",
+            "descricao": "EM RETENÇÃO SEMINAL, Jesus ensinou a sair da Matrix",
+            "duracao": "31 min",
+            "youtubeId": "SfP2BNTncGQ"
+          },
+          {
+            "numero": 175,
+            "titulo": "Episódio 175",
+            "descricao": "RETENÇÃO SEMINAL + JEJUM + VISUALIZAÇÃO = O CÓDIGO DA ENERGIA INFINITA",
+            "duracao": "30 min",
+            "youtubeId": "gU8MOLYIV60"
+          },
+          {
+            "numero": 176,
+            "titulo": "Episódio 176",
+            "descricao": "EM RETENÇÃO SEMINAL você é o MEL que elas querem. (Atração)",
+            "duracao": "34 min",
+            "youtubeId": "3NSPNe0O6P8"
+          },
+          {
+            "numero": 177,
+            "titulo": "Episódio 177",
+            "descricao": "RETENÇÃO SEMINAL vs VENVANSE, QUAL O MAIS PODEROSO?",
+            "duracao": "44 min",
+            "youtubeId": "aj_VHFaSv54"
+          },
+          {
+            "numero": 178,
+            "titulo": "Episódio 178",
+            "descricao": "EM RETENÇÃO SEMINAL, PARA ELAS VOCÊ SE TORNARÁ UM ESCROTO",
+            "duracao": "32 min",
+            "youtubeId": "uwQj1KWfd3Y"
+          },
+          {
+            "numero": 179,
+            "titulo": "Episódio 179",
+            "descricao": "EM RETENÇÃO SEMINAL VOCÊ PASSARÁ A TER ESSES 7 PODERES (Use com cuidado)",
+            "duracao": "34 min",
+            "youtubeId": "ciL1sswgQZw"
+          },
+          {
+            "numero": 180,
+            "titulo": "Episódio 180",
+            "descricao": "DESCOBRI QUE RETENÇÃO SEMINAL É EFEITO PLACEBO (Droga)",
+            "duracao": "42 min",
+            "youtubeId": "or-obu7bLp8"
+          },
+          {
+            "numero": 181,
+            "titulo": "Episódio 181",
+            "descricao": "EU PRATICO RETENÇÃO SEMINAL E MAIS 26 HÁBITOS QUE VÃO CONTRA A MATRIX",
+            "duracao": "47 min",
+            "youtubeId": "YsczLP9zBa0"
+          },
+          {
+            "numero": 182,
+            "titulo": "Episódio 182",
+            "descricao": "A BRONHA É A KRYPTONITA DO HOMEM",
+            "duracao": "26 min",
+            "youtubeId": "BIa5YdJipbg"
+          },
+          {
+            "numero": 183,
+            "titulo": "Episódio 183",
+            "descricao": "EM 30 DIAS DE RETENÇÃO SEMINAL VOCÊ TERÁ UM NOVO CPF",
+            "duracao": "35 min",
+            "youtubeId": "unEcwZddk8o"
+          },
+          {
+            "numero": 184,
+            "titulo": "Episódio 184",
+            "descricao": "O MARANHENSE QUE VENDEU OS TESTÍCULOS POR 13,5 MILHÕES (Deu ruim)",
+            "duracao": "30 min",
+            "youtubeId": "2E_zyXPNf1Y"
+          },
+          {
+            "numero": 185,
+            "titulo": "Episódio 185",
+            "descricao": "A RETENÇÃO SEMINAL NÃO VAI TER PENA DE VOCÊ",
+            "duracao": "31 min",
+            "youtubeId": "hpOfsB7iatU"
+          },
+          {
+            "numero": 186,
+            "titulo": "Episódio 186",
+            "descricao": "Toda Vez Que Você Ejacula, Seu Corpo PAGA Isso...",
+            "duracao": "27 min",
+            "youtubeId": "q3TwaanuTfQ"
+          },
+          {
+            "numero": 187,
+            "titulo": "Episódio 187",
+            "descricao": "EU PENSEI EM PARAR COM A RETENÇÃO",
+            "duracao": "42 min",
+            "youtubeId": "XMNcgqBvtJA"
+          },
+          {
+            "numero": 188,
+            "titulo": "Episódio 188",
+            "descricao": "NÃO ACREDITE EM QUEM ENSINA NOFAP/RETENÇÃO SEMINAL",
+            "duracao": "34 min",
+            "youtubeId": "Wc7BMrfkveo"
+          },
+          {
+            "numero": 189,
+            "titulo": "Episódio 189",
+            "descricao": "VOCÊ FOI ENGANADO: O Que os Antigos Sabiam Sobre Energia Sexual",
+            "duracao": "30 min",
+            "youtubeId": "FFNVySjsU4U"
+          },
+          {
+            "numero": 190,
+            "titulo": "Episódio 190",
+            "descricao": "O Fardo De Estar Mais Desperto Que a Maioria",
+            "duracao": "23 min",
+            "youtubeId": "hRMgd5IbDjI"
+          },
+          {
+            "numero": 191,
+            "titulo": "Episódio 191",
+            "descricao": "EM RETENÇÃO SEMINAL: MENTE VAZIA É OFICINA DE DEUS",
+            "duracao": "36 min",
+            "youtubeId": "WAI7iq_JpUs"
+          },
+          {
+            "numero": 192,
+            "titulo": "Episódio 192",
+            "descricao": "Pare de Goz@r e vire o Centro. (Retenção de Sêmen)",
+            "duracao": "27 min",
+            "youtubeId": "2xSyUnTptyY"
+          },
+          {
+            "numero": 193,
+            "titulo": "Episódio 193",
+            "descricao": "Se você continua recaindo com Pornografia, isso está destruindo sua mente",
+            "duracao": "19 min",
+            "youtubeId": "15xKDzKj6DU"
+          },
+          {
+            "numero": 194,
+            "titulo": "Episódio 194",
+            "descricao": "Sua bronha faz uma mulher perder o interesse instantaneamente",
+            "duracao": "21 min",
+            "youtubeId": "yjMY-GOxzQg"
+          },
+          {
+            "numero": 195,
+            "titulo": "Episódio 195",
+            "descricao": "Dia 2.068 de Retenção Seminal | Como desenvolver presença masculina real",
+            "duracao": "21 min",
+            "youtubeId": "K59Dfr7dXj0"
+          },
+          {
+            "numero": 196,
+            "titulo": "Episódio 196",
+            "descricao": "Retenção Seminal: Nesse mundo SUJO, jogue de hack. Não seja bobo",
+            "duracao": "25 min",
+            "youtubeId": "v62OPCIN-Sk"
+          },
+          {
+            "numero": 197,
+            "titulo": "Episódio 197",
+            "descricao": "RECADO DE DEUS: RELAXE, E NÃO GOZ3.",
+            "duracao": "28 min",
+            "youtubeId": "ovxQnluV10o"
+          },
+          {
+            "numero": 198,
+            "titulo": "Episódio 198",
+            "descricao": "Em Retenção Seminal: Quanto mais carente você está, menos atraente você se torna",
+            "duracao": "25 min",
+            "youtubeId": "YnfvmvXRTWA"
+          },
+          {
+            "numero": 199,
+            "titulo": "Episódio 199",
+            "descricao": "5 MOTIVOS PRA VOCÊ NÃO PRATICAR NOFAP",
+            "duracao": "26 min",
+            "youtubeId": "4BJjVZyqrLM"
+          },
+          {
+            "numero": 200,
+            "titulo": "Episódio 200",
+            "descricao": "Em Retenção Seminal seu Patrão vai te Demitir",
+            "duracao": "24 min",
+            "youtubeId": "3ECsfUwN71U"
+          },
+          {
+            "numero": 201,
+            "titulo": "Episódio 201",
+            "descricao": "Ejaculação: Os homens mais fracos da geração acham que isso é normal",
+            "duracao": "26 min",
+            "youtubeId": "dJ-hY0GVZZs"
+          },
+          {
+            "numero": 202,
+            "titulo": "Episódio 202",
+            "descricao": "30 dias Limpo... e você vai odiar a versão que aceitava ser",
+            "duracao": "21 min",
+            "youtubeId": "RHK54fEZQDM"
+          },
+          {
+            "numero": 203,
+            "titulo": "Episódio 203",
+            "descricao": "Essa é a minha Ritalina e o meu Venvanse (Retenção de Sêmen)",
+            "duracao": "29 min",
+            "youtubeId": "copcI2GZ_ao"
+          },
+          {
+            "numero": 204,
+            "titulo": "Episódio 204",
+            "descricao": "A idade que todo homem comum teme (menos os 2%) Retenção Seminal",
+            "duracao": "29 min",
+            "youtubeId": "UNXFzR90iH0"
+          },
+          {
+            "numero": 205,
+            "titulo": "Episódio 205",
+            "descricao": "A RETENÇÃO SEMINAL ACABOU ME AFETANDO. (É hora de parar?)",
+            "duracao": "28 min",
+            "youtubeId": "k47UcEwkD4A"
+          },
+          {
+            "numero": 206,
+            "titulo": "Episódio 206",
+            "descricao": "EM RETENÇÃO SEMINAL VOCÊ FICARÁ FRENTE A FRENTE COM O DIABO | NoFaP",
+            "duracao": "28 min",
+            "youtubeId": "4RcYSonIw9o"
+          },
+          {
+            "numero": 207,
+            "titulo": "Episódio 207",
+            "descricao": "SE VOCÊ ACORDA COM TESÃO, VOCÊ É UM HOMEM PODEROSO | Emoção do Sexo",
+            "duracao": "30 min",
+            "youtubeId": "msa2vCmUD5A"
+          },
+          {
+            "numero": 208,
+            "titulo": "Episódio 208",
+            "descricao": "PORQUÊ EU DECIDI COMER SÓ CARNE, SAL E ÁGUA PRO RESTO DA VIDA (Lion Diet)",
+            "duracao": "30 min",
+            "youtubeId": "5AW5WfsVNLY"
+          },
+          {
+            "numero": 209,
+            "titulo": "Episódio 209",
+            "descricao": "EU NÃO SOU UM SER HUMANO (Retenção Seminal)",
+            "duracao": "32 min",
+            "youtubeId": "Mv-24FLWs4Y"
+          },
+          {
+            "numero": 210,
+            "titulo": "Episódio 210",
+            "descricao": "Como criar Tesão sem nem abrir a boca (Retenção de Sêmen)",
+            "duracao": "27 min",
+            "youtubeId": "BMB6d_1z1lU"
+          },
+          {
+            "numero": 211,
+            "titulo": "Episódio 211",
+            "descricao": "Tenho 30 anos, não trabalho, não tenho relação sexual... sou um peso?",
+            "duracao": "22 min",
+            "youtubeId": "HVo2G54bh1A"
+          },
+          {
+            "numero": 212,
+            "titulo": "Episódio 212",
+            "descricao": "COMEÇOU A DAR TUDO ERRADO — 2.100 DIAS DE RETENÇÃO SEMINAL",
+            "duracao": "33 min",
+            "youtubeId": "j0oxvueUSA8"
+          },
+          {
+            "numero": 213,
+            "titulo": "Episódio 213",
+            "descricao": "Os 98% que não fazem Retenção Seminal são BOT (Veja se você é um)",
+            "duracao": "33 min",
+            "youtubeId": "BRzZ1sfu3k0"
+          },
+          {
+            "numero": 214,
+            "titulo": "Episódio 214",
+            "descricao": "Os Poderes Que Estou tendo com 2.105 dias de Retenção Seminal",
+            "duracao": "43 min",
+            "youtubeId": "eKvkJ49upvo"
+          },
+          {
+            "numero": 215,
+            "titulo": "Episódio 215",
+            "descricao": "Aos 2.106 Dias Eu Desisti do Sucesso (Retenção Seminal)",
+            "duracao": "38 min",
+            "youtubeId": "6pJuVuzw69o"
+          },
+          {
+            "numero": 216,
+            "titulo": "Episódio 216",
+            "descricao": "Respondendo os comentários dos 98% sobre Retenção Seminal (Polêmico)",
+            "duracao": "45 min",
+            "youtubeId": "mjRO5FfIRWU"
+          },
+          {
+            "numero": 217,
+            "titulo": "Episódio 217",
+            "descricao": "EM RETENÇÃO VOCÊ SERÁ UM FOLGADO, INSUPORTÁVEL E METIDO (Iá ele)",
+            "duracao": "33 min",
+            "youtubeId": "R5EJMZZ51Aw"
+          },
+          {
+            "numero": 218,
+            "titulo": "Episódio 218",
+            "descricao": "Recaindo nenhuma mulher te quer, nem sua MÃE.",
+            "duracao": "30 min",
+            "youtubeId": "QSrf11r-xc4"
+          },
+          {
+            "numero": 219,
+            "titulo": "Episódio 219",
+            "descricao": "Nenhum Pastor, Padre ou Guru te ensinou isso. (O Deus da Pureza Sexual)",
+            "duracao": "42 min",
+            "youtubeId": "KQH4sIq27S4"
+          },
+          {
+            "numero": 220,
+            "titulo": "Episódio 220",
+            "descricao": "Como usar a Energia Sexual para não ficar Doente.",
+            "duracao": "45 min",
+            "youtubeId": "Zmg-Y0Set7E"
+          },
+          {
+            "numero": 221,
+            "titulo": "Episódio 221",
+            "descricao": "O NoFap Está Criando Homens Fracos (E Quase Ninguém Percebeu)",
+            "duracao": "28 min",
+            "youtubeId": "UcoetvScyZQ"
+          },
+          {
+            "numero": 222,
+            "titulo": "Episódio 222",
+            "descricao": "JOGADORES DA NBA FICARAM 10 SEMANAS SEM RELAÇÃO COM AS PARCEIRAS (Retenção Seminal?)",
+            "duracao": "34 min",
+            "youtubeId": "Qz2XObDz9XY"
+          },
+          {
+            "numero": 223,
+            "titulo": "Episódio 223",
+            "descricao": "As 8 maldições da masturbação",
+            "duracao": "41 min",
+            "youtubeId": "jh2RaN2zeUg"
+          },
+          {
+            "numero": 224,
+            "titulo": "Episódio 224",
+            "descricao": "A Retenção Seminal está me Destruindo.",
+            "duracao": "29 min",
+            "youtubeId": "n3FAjEooAK8"
+          },
+          {
+            "numero": 225,
+            "titulo": "Episódio 225",
+            "descricao": "Se torne um mutante com a Retenção Seminal",
+            "duracao": "39 min",
+            "youtubeId": "0Z95xOy1nr0"
+          },
+          {
+            "numero": 226,
+            "titulo": "Episódio 226",
+            "descricao": "Se você é casado, cuidado com a Retenção Seminal",
+            "duracao": "34 min",
+            "youtubeId": "DBs3JKmtnq0"
+          },
+          {
+            "numero": 227,
+            "titulo": "Episódio 227",
+            "descricao": "Desabafo",
+            "duracao": "41 min",
+            "youtubeId": "1MbdD6q_2C0"
+          },
+          {
+            "numero": 228,
+            "titulo": "Episódio 228",
+            "descricao": "6° Dia... Recomeçando",
+            "duracao": "28 min",
+            "youtubeId": "zeS_AGja074"
+          },
+          {
+            "numero": 229,
+            "titulo": "Episódio 229",
+            "descricao": "Sem Café/Cafeína e Bronha | Dia 7",
+            "duracao": "31 min",
+            "youtubeId": "xbKs2KD6lmc"
+          },
+          {
+            "numero": 230,
+            "titulo": "Episódio 230",
+            "descricao": "Bronha e café/cafeína te deixa sem essas vitaminas | Dia 8",
+            "duracao": "36 min",
+            "youtubeId": "0U8hOhKABD0"
+          },
+          {
+            "numero": 231,
+            "titulo": "Episódio 231",
+            "descricao": "ISSO ESTÁ ADOECENDO SEU CÉREBRO | DIA 12",
+            "duracao": "35 min",
+            "youtubeId": "ZPVjC4EF2C4"
+          },
+          {
+            "numero": 232,
+            "titulo": "Episódio 232",
+            "descricao": "Em Retenção Seminal Você vive pouco como um Zé",
+            "duracao": "33 min",
+            "youtubeId": "Ym-1YdTD7CY"
+          },
+          {
+            "numero": 233,
+            "titulo": "Episódio 233",
+            "descricao": "EFEITO PRONOIA | NoFap",
+            "duracao": "12 min",
+            "youtubeId": "klFyA3Mk1hc"
+          },
+          {
+            "numero": 234,
+            "titulo": "Episódio 234",
+            "descricao": "EFEITO METANOIA | Retenção Seminal",
+            "duracao": "13 min",
+            "youtubeId": "y_-u_ZTdkV4"
+          },
+          {
+            "numero": 235,
+            "titulo": "Episódio 235",
+            "descricao": "EFEITO CELEBRIDADE | NoFap",
+            "duracao": "12 min",
+            "youtubeId": "xqLZlJkuPrY"
+          },
+          {
+            "numero": 236,
+            "titulo": "Episódio 236",
+            "descricao": "RETENÇÃO SEMINAL | O EFEITO EXPANSÃO",
+            "duracao": "12 min",
+            "youtubeId": "54NmilewvSM"
+          },
+          {
+            "numero": 237,
+            "titulo": "Episódio 237",
+            "descricao": "O EFEITO SINGULARIDADE | NoFap",
+            "duracao": "13 min",
+            "youtubeId": "Jd9goHgmNvE"
+          },
+          {
+            "numero": 238,
+            "titulo": "Episódio 238",
+            "descricao": "O EFEITO NPC | NoFap (Um perigo)",
+            "duracao": "12 min",
+            "youtubeId": "pr-4YKrEJjk"
+          },
+          {
+            "numero": 239,
+            "titulo": "Episódio 239",
+            "descricao": "NoFap: O EFEITO FLUXO (Tudo Acontece Sem Esforço)",
+            "duracao": "14 min",
+            "youtubeId": "UrJUEUr_giA"
+          },
+          {
+            "numero": 240,
+            "titulo": "Episódio 240",
+            "descricao": "Masturbação é MAGIA?",
+            "duracao": "23 min",
+            "youtubeId": "v67nV9WsXfs"
+          },
+          {
+            "numero": 241,
+            "titulo": "Episódio 241",
+            "descricao": "Einstein ensinou o TRUQUE para largar a Masturbação",
+            "duracao": "25 min",
+            "youtubeId": "9wkR0kYCmyA"
+          },
+          {
+            "numero": 242,
+            "titulo": "Episódio 242",
+            "descricao": "A Retenção Seminal te transforma em uma Anomalia 👁️",
+            "duracao": "31 min",
+            "youtubeId": "YkD-ADF4nuM"
+          },
+          {
+            "numero": 243,
+            "titulo": "Episódio 243",
+            "descricao": "Em Retenção Seminal Tudo vai dar errado até que...",
+            "duracao": "15 min",
+            "youtubeId": "L_t6ofBzJYk"
+          },
+          {
+            "numero": 244,
+            "titulo": "Episódio 244",
+            "descricao": "Se a bronha não te mata, aleja",
+            "duracao": "35 min",
+            "youtubeId": "Xv8vS5bFInc"
+          },
+          {
+            "numero": 245,
+            "titulo": "Episódio 245",
+            "descricao": "",
+            "duracao": "A definir",
+            "youtubeId": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retencao-48-leis",
+    "titulo": "AS 48 LEIS DA RETENÇÃO SEMINAL",
+    "categoria": "AUTOCONHECIMENTO",
+    "descricao": "Uma jornada de reflexões sobre autocontrole, hábitos e desenvolvimento pessoal.",
+    "destaque": false,
+    "banner": "assets/banners/48leisretencaoseminalbanner.webp",
+    "capa": "assets/posters/48leisretencaoseminalcapa.webp",
+    "capaFallback": "assets/posters/retencao-poster.svg",
+    "temporadas": [
+      {
+        "numero": 1,
+        "titulo": "Temporada 1",
+        "episodios": [
+          {
+            "numero": 1,
+            "titulo": "Episódio 001",
+            "descricao": "LEI #1 Preserve a Coroa Que Ninguém Pode Ver (RETENÇÃO SEMINAL)",
+            "duracao": "17 min",
+            "youtubeId": "QzV7CgDWTjM"
+          },
+          {
+            "numero": 2,
+            "titulo": "Episódio 002",
+            "descricao": "LEI #2 Transforme Desejo(t3são) em Ação",
+            "duracao": "22 min",
+            "youtubeId": "zPSu823FR6Y"
+          },
+          {
+            "numero": 3,
+            "titulo": "Episódio 003",
+            "descricao": "LEI #3 O Magnetismo É o Efeito da Retenção Seminal, Não do Esforço",
+            "duracao": "20 min",
+            "youtubeId": "Q-lFhH4DvBI"
+          },
+          {
+            "numero": 4,
+            "titulo": "Episódio 004",
+            "descricao": "LEI #4 Domine o Intervalo e Você Domina o Impulso (Retenção de Sêmen",
+            "duracao": "21 min",
+            "youtubeId": "0aq2hvZx7wg"
+          },
+          {
+            "numero": 5,
+            "titulo": "Episódio 005",
+            "descricao": "LEi #5 A Energia Que Não Circula, Estagna e Adoece o Rei",
+            "duracao": "20 min",
+            "youtubeId": "mfM2hcX07nw"
+          },
+          {
+            "numero": 6,
+            "titulo": "Episódio 006",
+            "descricao": "LEI #6 O Sêmen que é Guardado Sem Renovação, Perde o Espírito da Prática. (Retenção Seminal)",
+            "duracao": "20 min",
+            "youtubeId": "6eoSYw6Rdas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "voz-dos-2",
+    "titulo": "A VOZ DOS 2%",
+    "categoria": "REFLEXÕES E CONHECIMENTO",
+    "descricao": "Ideias, conversas e perspectivas para olhar o mundo por outros ângulos e estimular novas reflexões.",
+    "destaque": false,
+    "banner": "assets/banners/avozdos2porcentobanner.webp",
+    "capa": "assets/posters/avozdos2porcentocapa.webp",
+    "capaFallback": "assets/posters/voz-2-poster.svg",
+    "temporadas": [
+      {
+        "numero": 1,
+        "titulo": "Temporada 1",
+        "episodios": [
+          {
+            "numero": 1,
+            "titulo": "Episódio 001",
+            "descricao": "ELA VENCEU OS VÍCIOS FAZENDO AUTO-EXORCISMO",
+            "duracao": "1h 6min",
+            "youtubeId": "y50TIL2I68g"
+          },
+          {
+            "numero": 2,
+            "titulo": "Episódio 002",
+            "descricao": "ELE VENCEU A MATRIX ATRAVÉZ DA RETENÇÃO SEMINAL",
+            "duracao": "1h 52min",
+            "youtubeId": "KBYdwCPXAK4"
+          },
+          {
+            "numero": 3,
+            "titulo": "Episódio 003",
+            "descricao": "ELE RESETOU A MENTE E O CORPO COM A RETENÇÃO SEMINAL",
+            "duracao": "1h 11min",
+            "youtubeId": "lH275gpnLk0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lives-2",
+    "titulo": "LIVES 2%",
+    "categoria": "LIVES E TRANSMISSÕES",
+    "descricao": "Lives, conversas e transmissões do universo 2%.",
+    "destaque": false,
+    "banner": "assets/banners/lives-2-banner.webp",
+    "capa": "assets/posters/lives-2-poster.webp",
+    "capaFallback": "assets/posters/lives-2-poster.webp",
+    "temporadas": [
+      {
+        "numero": 1,
+        "titulo": "Temporada 1",
+        "episodios": [
+          {
+            "numero": 1,
+            "titulo": "Episódio 001",
+            "descricao": "Vencendo a Pornografia e Jogando de HACK",
+            "duracao": "3h 1min",
+            "youtubeId": "eXGDQ8F_bVI"
+          },
+          {
+            "numero": 2,
+            "titulo": "Episódio 002",
+            "descricao": "Em Retenção Seminal com \"T\" alto a Vida muda de nível",
+            "duracao": "2h 25min",
+            "youtubeId": "mjnYL06mMyI"
+          },
+          {
+            "numero": 3,
+            "titulo": "Episódio 003",
+            "descricao": "7 Passos para acabar com as recaídas na retenção Seminal",
+            "duracao": "2h 30min",
+            "youtubeId": "HLnZjhzC79Y"
+          },
+          {
+            "numero": 4,
+            "titulo": "Episódio 004",
+            "descricao": "COMO SE TORNAR UM IMÃ AMBULANTE | Retenção Seminal",
+            "duracao": "2h 10min",
+            "youtubeId": "jdwRQg_Umj0"
+          }
+        ]
+      }
+    ]
+  }
+]
