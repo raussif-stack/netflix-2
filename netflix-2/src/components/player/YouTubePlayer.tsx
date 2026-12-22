@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { loadYouTube } from '@/services/youtube/iframe'
 import type { YouTubePlayer as Player } from '@/services/youtube/iframe'
 import type { Progress } from '@/types/domain'
+import { CinematicIntro, INTRO_DURATION } from './CinematicIntro'
 
 function timeLabel(seconds: number) {
   const value = Math.max(0, Math.floor(seconds || 0))
@@ -23,6 +24,10 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   const start = useRef(initialSeconds)
   const resume = useRef(autoplay)
   const playbackState = useRef(-1)
+  const introDone = useRef(false)
+  const introRunning = useRef(false)
+  const restartAfterIntro = useRef(false)
+  const playAfterIntro = useRef(false)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [native, setNative] = useState(false)
@@ -31,6 +36,7 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   const [ended, setEnded] = useState(false)
   const [countdown, setCountdown] = useState<number | null>(null)
   const [cancelled, setCancelled] = useState(false)
+  const [introActive, setIntroActive] = useState(false)
   const [state, setState] = useState(-1)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -49,10 +55,40 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
     start.current = initialSeconds
     resume.current = autoplay
     playbackState.current = -1
+    introDone.current = false; introRunning.current = false; restartAfterIntro.current = false; playAfterIntro.current = false
+    setIntroActive(false)
     setEnded(false); setCountdown(null); setCancelled(false)
     // O progresso pode mudar durante a reprodução. Só reiniciamos ao trocar de episódio.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [episodeId, videoId])
+
+  function beginIntro() {
+    if (introRunning.current) return
+    introRunning.current = true
+    setIntroActive(true)
+  }
+  function finishIntro() {
+    if (!introRunning.current) return
+    introRunning.current = false; introDone.current = true
+    playAfterIntro.current = true
+    setIntroActive(false)
+  }
+  useEffect(() => {
+    if (introActive || !playAfterIntro.current) return
+    playAfterIntro.current = false
+    if (restartAfterIntro.current) {
+      playerRef.current?.seekTo(0, true)
+      restartAfterIntro.current = false
+    }
+    playerRef.current?.playVideo()
+  }, [introActive])
+  useEffect(() => {
+    if (!introActive) return
+    const timer = window.setTimeout(finishIntro, INTRO_DURATION)
+    return () => window.clearTimeout(timer)
+    // A abertura termina uma única vez por reprodução.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [introActive])
 
   useEffect(() => {
     if (!ended || !hasNext || !autoNext || cancelled) { setCountdown(null); return }
@@ -104,19 +140,28 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
             setRate(event.target.getPlaybackRate())
             refresh()
             poll = window.setInterval(refresh, 500)
-            if (resume.current) event.target.playVideo()
+            if (resume.current) {
+              if (introDone.current) event.target.playVideo()
+              else beginIntro()
+            }
           },
           onStateChange: event => {
             if (disposed) return
             currentState = event.data; playbackState.current = event.data; setState(event.data)
             setBuffering(event.data === 3)
-            if (event.data === 1) setEnded(false)
+            if (event.data === 1) {
+              setEnded(false)
+              if (!introDone.current) { event.target.pauseVideo(); beginIntro(); return }
+            }
             window.clearInterval(timer)
             if (event.data === 1) timer = window.setInterval(() => save(), 10000)
             if (event.data === 2) save()
             if (event.data === 0) { save(true); setCancelled(false); setEnded(true) }
           },
-          onError: () => { if (!disposed) { window.clearInterval(timer); setError('O vídeo está indisponível ou não permite incorporação.') } },
+          onError: () => { if (!disposed) {
+            window.clearInterval(timer); introRunning.current = false; setIntroActive(false)
+            setError('O vídeo está indisponível ou não permite incorporação.')
+          } },
         },
       })
     }).catch(() => { if (!disposed) setError('Não foi possível carregar o player do YouTube.') })
@@ -161,11 +206,13 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
 
   function togglePlay() {
     if (state === 1 || state === 3) playerRef.current?.pauseVideo()
+    else if (!introDone.current) beginIntro()
     else playerRef.current?.playVideo()
   }
   function replay() {
     setEnded(false); setCountdown(null); setCancelled(false)
-    playerRef.current?.seekTo(0, true); playerRef.current?.playVideo()
+    introDone.current = false; restartAfterIntro.current = true
+    beginIntro()
   }
   function seek(value: number) {
     const next = Math.max(0, Math.min(duration || 0, value))
@@ -192,8 +239,9 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
   return <div className={'stream-player' + (expanded ? ' stream-expanded' : '')} ref={shell}>
     {expanded && <button type="button" className="stream-button stream-expanded-exit" onClick={closeExpanded}>Sair da tela cheia</button>}
     <div className="player-shell">
-      <div className={'player-host' + ((!ready || ended) && !error ? ' player-host-concealed' : '')} ref={host} hidden={Boolean(error)} />
-      {!error && !ready && <div className="stream-message stream-loading" role="status">
+      <div className={'player-host' + ((!ready || ended || introActive) && !error ? ' player-host-concealed' : '')} ref={host} hidden={Boolean(error)} />
+      {!error && introActive && <CinematicIntro onSkip={finishIntro} />}
+      {!error && !ready && !introActive && <div className="stream-message stream-loading" role="status">
         <span className="stream-mark" aria-hidden="true">2%</span><strong>Carregando episódio</strong><span>Preparando a reprodução…</span>
       </div>}
       {!error && ended && <div className="stream-message stream-ended" role="region" aria-label="Episódio encerrado">
@@ -208,7 +256,7 @@ export function YouTubePlayer({ videoId, episodeId, initialSeconds, autoplay = f
       {error && <div className="player-error" role="alert"><p>{error}</p><button className="button secondary" onClick={() => setAttempt(n => n+1)}>Tentar novamente</button>
         <a className="button secondary" href={'https://www.youtube.com/watch?v=' + videoId} target="_blank" rel="noreferrer">Abrir no YouTube ↗</a></div>}
     </div>
-    {!error && !presentation && <div className="stream-controls" aria-label="Controles de reprodução">
+    {!error && !presentation && !introActive && <div className="stream-controls" aria-label="Controles de reprodução">
       {buffering && !ended && <div className="stream-buffering" role="status">Carregando vídeo…</div>}
       {!native && <>
         <div className="stream-timeline">

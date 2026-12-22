@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { YouTubePlayer } from '@/components/player/YouTubePlayer'
@@ -26,6 +26,20 @@ vi.mock('@/services/youtube/iframe', () => ({
 }))
 
 describe('controles do player', () => {
+  beforeEach(() => { vi.clearAllMocks(); mock.options = null })
+  it('reproduz a abertura por oito segundos antes do episódio', async () => {
+    vi.useFakeTimers()
+    try {
+      render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} autoplay onProgress={vi.fn()} onEnded={vi.fn()} />)
+      await act(async () => { await Promise.resolve(); await Promise.resolve() })
+      expect(screen.getByRole('region', { name: 'Abertura da NETFLIX 2%' })).toBeTruthy()
+      expect(mock.player.playVideo).not.toHaveBeenCalled()
+      act(() => { vi.advanceTimersByTime(7999) })
+      expect(mock.player.playVideo).not.toHaveBeenCalled()
+      act(() => { vi.advanceTimersByTime(1) })
+      expect(mock.player.playVideo).toHaveBeenCalledOnce()
+    } finally { vi.useRealTimers() }
+  })
   it('mostra carregamento e permite cancelar o avanço de 10 segundos', async () => {
     vi.useFakeTimers()
     const next = vi.fn()
@@ -78,6 +92,8 @@ describe('controles do player', () => {
     const play = screen.getByRole('button', { name: 'Reproduzir' })
     await waitFor(() => expect((play as HTMLButtonElement).disabled).toBe(false))
     await userEvent.click(play)
+    expect(screen.getByRole('region', { name: 'Abertura da NETFLIX 2%' })).toBeTruthy()
+    await userEvent.click(screen.getByRole('button', { name: 'Pular abertura' }))
     expect(mock.player.playVideo).toHaveBeenCalled()
     act(() => mock.options?.events.onStateChange({ data: 1 }))
     await userEvent.click(await screen.findByRole('button', { name: 'Pausar' }))
