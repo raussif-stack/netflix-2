@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { YouTubePlayer } from '@/components/player/YouTubePlayer'
@@ -26,18 +26,33 @@ vi.mock('@/services/youtube/iframe', () => ({
 }))
 
 describe('controles do player', () => {
+  beforeAll(() => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+  })
+  afterAll(() => vi.restoreAllMocks())
   beforeEach(() => { vi.clearAllMocks(); mock.options = null })
+  it('oferece narração manual quando o navegador bloqueia o áudio', async () => {
+    const play = vi.mocked(HTMLMediaElement.prototype.play)
+    play.mockRejectedValueOnce(new Error('Autoplay bloqueado'))
+    render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} autoplay onProgress={vi.fn()} onEnded={vi.fn()} />)
+    const enable = await screen.findByRole('button', { name: 'Ouvir narração' })
+    await userEvent.click(enable)
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Ouvir narração' })).toBeNull())
+  })
   it('reproduz a abertura por oito segundos antes do episódio', async () => {
     vi.useFakeTimers()
     try {
       render(<YouTubePlayer videoId="abcdefghijk" episodeId="ep" initialSeconds={0} autoplay onProgress={vi.fn()} onEnded={vi.fn()} />)
       await act(async () => { await Promise.resolve(); await Promise.resolve() })
       expect(screen.getByRole('region', { name: 'Abertura da NETFLIX 2%' })).toBeTruthy()
+      expect(HTMLMediaElement.prototype.play).toHaveBeenCalled()
       expect(mock.player.playVideo).not.toHaveBeenCalled()
       act(() => { vi.advanceTimersByTime(7999) })
       expect(mock.player.playVideo).not.toHaveBeenCalled()
       act(() => { vi.advanceTimersByTime(1) })
       expect(mock.player.playVideo).toHaveBeenCalledOnce()
+      expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled()
     } finally { vi.useRealTimers() }
   })
   it('mostra carregamento e permite cancelar o avanço de 10 segundos', async () => {

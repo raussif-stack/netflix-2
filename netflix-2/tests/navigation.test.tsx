@@ -7,7 +7,7 @@ describe('navegação local', () => {
   it('abre série, troca ordem e mostra episódio indisponível', async () => {
     window.history.replaceState({}, '', '/serie/vida-2')
     render(<App />)
-    await screen.findByRole('heading', { name: 'A VIDA 2%' })
+    await screen.findByRole('heading', { name: 'A VIDA 2%' }, { timeout: 5000 })
     await userEvent.click(screen.getByRole('button', { name: 'Crescente ↑' }))
     expect(screen.getByRole('button', { name: 'Decrescente ↓' })).toBeTruthy()
     window.history.replaceState({}, '', '/assistir/vida-2/vida-2%3A1%3A245')

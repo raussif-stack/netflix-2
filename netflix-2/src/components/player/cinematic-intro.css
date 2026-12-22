@@ -64,6 +64,17 @@
   cursor: pointer;
 }
 .intro-skip:focus-visible { outline: 2px solid #ff6272; outline-offset: 3px; }
+.intro-audio-enable {
+  position: absolute;
+  left: max(.7rem, env(safe-area-inset-left));
+  bottom: max(.7rem, env(safe-area-inset-bottom));
+  border: 1px solid #76505d;
+  border-radius: .55rem;
+  padding: .5rem .8rem;
+  background: #160e17dd;
+  color: #f5f3f4;
+  font-size: .8rem;
+}
 @keyframes episode-letter-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes episode-letter-fill { from { opacity: 0; } to { opacity: 1; } }
 @keyframes episode-letter-outline { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
