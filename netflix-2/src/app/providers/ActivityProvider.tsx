@@ -7,8 +7,7 @@ import type { Activity, Preferences, Progress } from '@/types/domain'
 
 const storageKey = 'netflix2-activity-v2'
 function defaults(): Activity {
-  const theme = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-  return { favorites: [], episodeFavorites: [], history: [], progress: {}, preferences: { theme, autoplay: false } }
+  return { favorites: [], episodeFavorites: [], history: [], progress: {}, preferences: { theme: 'dark', autoplay: false } }
 }
 function readLocal(): Activity {
   try {

@@ -7,6 +7,7 @@ import { useTheme } from '@/app/providers/ThemeProvider'
 import { useAuth } from '@/app/providers/AuthProvider'
 import { useActivity } from '@/app/providers/ActivityProvider'
 import { StudioIcon } from '@/components/common/StudioIcon'
+import { MotionAtmosphere } from '@/components/animations/MotionAtmosphere'
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme()
@@ -21,6 +22,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     if (q) navigate('/buscar?q=' + encodeURIComponent(q))
   }
   return <>
+    <MotionAtmosphere />
     <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header className="site-header">
       <Link className="brand header-brand" to="/" aria-label="NETFLIX 2% — início"><i className="brand-mark" aria-hidden="true" /> <span className="brand-word">NETFLIX <b>2%</b></span></Link>

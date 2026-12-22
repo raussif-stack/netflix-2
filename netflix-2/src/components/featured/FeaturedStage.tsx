@@ -65,7 +65,7 @@ export function FeaturedStage({ series }: { series: Series[] }) {
       </AnimatePresence>
       <div className="stage-index" aria-hidden="true"><span>{String(index + 1).padStart(2, '0')}</span> / {String(series.length).padStart(2, '0')}</div>
     </motion.div>
-    <div className="stage-controls">
+    <div className="stage-controls" data-advancing={autoplay && pageVisible && neon.visible && !focused}>
       <div className="stage-tabs" aria-label="Escolher série em destaque">
         {series.map((s, i) => <button key={s.id} type="button" className="stage-tab"
           aria-label={'Destacar ' + s.title} aria-pressed={index === i} onClick={() => { setSelected(s.id); setInteraction(n => n + 1) }}>

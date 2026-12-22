@@ -27,7 +27,8 @@ export default function Series() {
     document.getElementById('ep-' + target.id)?.scrollIntoView({ block: 'center', inline: 'center' })
   }
   return <>
-    <section className="series-banner" style={{ backgroundImage: 'linear-gradient(0deg, rgba(10,10,14,.9), rgba(10,10,14,.15)), url("' + assetUrl(item.banner) + '")' }}>
+    <section className="series-banner">
+      <div className="series-banner-art" aria-hidden="true" style={{ backgroundImage: 'linear-gradient(0deg, rgba(10,10,14,.9), rgba(10,10,14,.15)), url("' + assetUrl(item.banner) + '")' }} />
       <div><Link to="/" className="back-link">← Catálogo</Link><p className="eyebrow">{item.category}</p><h1>{item.title}</h1></div>
       <div className="banner-rating"><RatingControl kind="series" id={item.id} title={item.title} /></div>
     </section>
