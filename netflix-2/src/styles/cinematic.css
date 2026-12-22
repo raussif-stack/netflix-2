@@ -202,6 +202,29 @@ body {
   transition: background .2s, color .2s, box-shadow .2s;
 }
 .back-to-top:hover { background: var(--accent-solid); color: #fff; }
+.carousel { position: relative; min-width: 0; }
+.carousel-controls { display: flex; justify-content: flex-end; gap: .45rem; margin: .35rem 0; }
+.carousel-controls button {
+  width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .6rem;
+}
+.carousel-controls button:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.carousel-viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: .25rem; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.carousel-track { display: flex; gap: clamp(.85rem, 1.5vw, 1.5rem); width: max-content; min-width: 100%; padding: .75rem .25rem 1rem; }
+.carousel-track > * { flex: 0 0 auto; scroll-snap-align: start; }
+.catalog-carousel .carousel-track > .series-card { width: clamp(15rem, 27vw, 23rem); }
+.continue-carousel .carousel-track > .continue-card { width: clamp(16rem, 25vw, 21rem); padding: .65rem; gap: .45rem; }
+.continue-art { position: relative; overflow: hidden; border-radius: .55rem; aspect-ratio: 16 / 9; background: var(--raised); }
+.continue-art img { width: 100%; height: 100%; object-fit: cover; }
+.continue-art progress { position: absolute; bottom: 0; left: 0; width: 100%; height: .3rem; border: 0; appearance: none; }
+.continue-art progress::-webkit-progress-bar { background: rgba(0,0,0,.5); }
+.continue-art progress::-webkit-progress-value { background: var(--accent); }
+.continue-art progress::-moz-progress-bar { background: var(--accent); }
+.continue-card:hover { border-color: var(--accent); }
+@media (max-width: 600px) {
+  .catalog-carousel .carousel-track > .series-card { width: min(68vw, 18rem); }
+  .continue-carousel .carousel-track > .continue-card { width: min(78vw, 19rem); }
+}
 @keyframes back-to-top-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .back-to-top { animation: none; transition: none; } }
 @media (max-width: 800px) {
@@ -276,8 +299,10 @@ body {
 .stage-frame.neon-border::before, .stage-frame.neon-border::after { animation-duration: 8s; }
 .stage-frame.neon-border::after { padding: 2px; }
 .series-card.neon-border::after { opacity: .78; }
-.series-grid > .neon-border:nth-child(2n)::before, .series-grid > .neon-border:nth-child(2n)::after { animation-delay: -2s; }
-.series-grid > .neon-border:nth-child(3n)::before, .series-grid > .neon-border:nth-child(3n)::after { animation-delay: -4s; }
+.series-grid > .neon-border:nth-child(2n)::before, .series-grid > .neon-border:nth-child(2n)::after,
+.carousel-track > .neon-border:nth-child(2n)::before, .carousel-track > .neon-border:nth-child(2n)::after { animation-delay: -2s; }
+.series-grid > .neon-border:nth-child(3n)::before, .series-grid > .neon-border:nth-child(3n)::after,
+.carousel-track > .neon-border:nth-child(3n)::before, .carousel-track > .neon-border:nth-child(3n)::after { animation-delay: -4s; }
 .series-card.neon-border:hover::after, .series-card.neon-border:focus-within::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .neon-border::before, .neon-border::after { animation: none; --neon-angle: 35deg; }

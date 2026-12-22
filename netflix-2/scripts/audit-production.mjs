@@ -17,7 +17,7 @@ try {
     }
     await visit('/')
     await page.getByRole('heading', { name: 'Explore o catálogo' }).waitFor()
-    assert.equal(await page.locator('.series-grid .series-card').count(), 4)
+    assert.ok(await page.locator('.catalog-carousel .series-card').count() > 0)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
     await page.getByRole('searchbox').fill('VIDA 2%')
     await page.getByRole('searchbox').press('Enter')

@@ -1,5 +1,24 @@
 import { test, expect } from '@playwright/test'
 
+test('catálogo e continuar assistindo usam carrosséis sem coleções', async ({ page }) => {
+  await page.addInitScript(() => {
+    const id = 'vida-2:1:001', now = new Date().toISOString()
+    localStorage.setItem('netflix2-activity-v2', JSON.stringify({ favorites: [], episodeFavorites: [],
+      history: [{ episodeId: id, lastAccessed: now }],
+      progress: { [id]: { episodeId: id, seconds: 30, duration: 120, completed: false, updatedAt: now } },
+      preferences: { theme: 'dark', autoplay: false } }))
+  })
+  await page.goto('/')
+  await expect(page.getByRole('region', { name: 'Continuar assistindo' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Coleções' })).toHaveCount(0)
+  const carousel = page.getByRole('region', { name: 'Catálogo' })
+  await expect(carousel).toBeVisible()
+  await carousel.getByRole('button', { name: /Próximo/ }).click()
+  await expect.poll(() => carousel.locator('.carousel-viewport').evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+  await carousel.getByRole('button', { name: /Anterior/ }).click()
+  await expect.poll(() => carousel.locator('.carousel-viewport').evaluate(el => el.scrollLeft)).toBe(0)
+})
+
 test('botão de voltar ao topo aparece após rolagem', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/serie/vida-2')
