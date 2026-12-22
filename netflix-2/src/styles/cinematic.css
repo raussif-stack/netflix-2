@@ -280,12 +280,10 @@ body {
   .episode-carousel .carousel-track { display: grid; width: 100%; gap: .8rem; padding: .75rem .25rem 1rem; }
   .episode-carousel .carousel-track > .episode-card { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .episode-card, .episode-card[data-revealed='true'] { opacity: 1; transform: none; filter: none; transition: none; }
-  .episode-card-link img { transition: none; }
-}
+:root[data-motion="reduced"] .episode-card, :root[data-motion="reduced"] .episode-card[data-revealed='true'] { opacity: 1; transform: none; filter: none; transition: none; }
+:root[data-motion="reduced"] .episode-card-link img { transition: none; }
 @keyframes back-to-top-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .back-to-top { animation: none; transition: none; } }
+:root[data-motion="reduced"] .back-to-top { animation: none; transition: none; }
 @media (max-width: 800px) {
   .stage-content { width: 58%; padding: 2rem; }
   .stage-shade { background: linear-gradient(90deg, #101018 0%, rgba(16,16,24,.95) 28%, rgba(16,16,24,.7) 48%, transparent 90%), linear-gradient(0deg, rgba(8,8,15,.6), transparent 30%); }
@@ -313,11 +311,9 @@ body {
   .poster-link { aspect-ratio: 3 / 4; }
   .card-meta { font-size: .73rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .poster-link img, .collection-card, .stage-action svg, .button, .icon-button, .header-actions a, .episode-row { transition: none; }
-  .page-enter { animation: none; }
-  .episode-row:hover, .collection-card:hover { transform: none; }
-}
+:root[data-motion="reduced"] .poster-link img, :root[data-motion="reduced"] .collection-card, :root[data-motion="reduced"] .stage-action svg, :root[data-motion="reduced"] .button, :root[data-motion="reduced"] .icon-button, :root[data-motion="reduced"] .header-actions a, :root[data-motion="reduced"] .episode-row { transition: none; }
+:root[data-motion="reduced"] .page-enter { animation: none; }
+:root[data-motion="reduced"] .episode-row:hover, :root[data-motion="reduced"] .collection-card:hover { transform: none; }
 
 @property --neon-angle {
   syntax: '<angle>';
@@ -363,6 +359,4 @@ body {
 .series-grid > .neon-border:nth-child(3n)::before, .series-grid > .neon-border:nth-child(3n)::after,
 .carousel-track > .neon-border:nth-child(3n)::before, .carousel-track > .neon-border:nth-child(3n)::after { animation-delay: -4s; }
 .series-card.neon-border:hover::after, .series-card.neon-border:focus-within::after { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .neon-border::before, .neon-border::after { animation: none; --neon-angle: 35deg; }
-}
+:root[data-motion="reduced"] .neon-border::before, :root[data-motion="reduced"] .neon-border::after { animation: none; --neon-angle: 35deg; }

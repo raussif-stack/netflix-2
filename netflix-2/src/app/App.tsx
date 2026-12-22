@@ -1,5 +1,5 @@
 import { BrowserRouter } from 'react-router'
-import { MotionConfig } from 'motion/react'
+import { MotionPreferenceProvider } from '@/app/providers/MotionPreferenceProvider'
 import { ThemeProvider } from '@/app/providers/ThemeProvider'
 import { AuthProvider } from '@/app/providers/AuthProvider'
 import { ActivityProvider } from '@/app/providers/ActivityProvider'
@@ -8,9 +8,9 @@ import { RatingsProvider } from '@/app/providers/RatingsProvider'
 import { AppRoutes } from '@/app/router'
 
 export function App() {
-  return <BrowserRouter><MotionConfig reducedMotion="user">
+  return <BrowserRouter><MotionPreferenceProvider>
     <AuthProvider><ActivityProvider><ThemeProvider><CatalogProvider><RatingsProvider>
       <AppRoutes />
     </RatingsProvider></CatalogProvider></ThemeProvider></ActivityProvider></AuthProvider>
-  </MotionConfig></BrowserRouter>
+  </MotionPreferenceProvider></BrowserRouter>
 }

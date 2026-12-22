@@ -1,16 +1,17 @@
 import { useEffect, useRef } from 'react'
+import { useMotionPreference } from '@/app/providers/MotionPreferenceProvider'
 
 const revealSelector = '.section-heading, .episode-row, .collection-card, .series-description'
 const spotlightSelector = '.neon-border, .episode-row, .collection-card'
 
 export function MotionAtmosphere() {
   const field = useRef<HTMLDivElement>(null)
+  const { reduced } = useMotionPreference()
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     let stop = () => {}
     function start() {
       stop()
-      if (media.matches) return
+      if (reduced) return
       let frame = 0, scrollFrame = 0
       let current: HTMLElement | null = null
       let pointer: { x: number; y: number; target: HTMLElement | null } | null = null
@@ -91,8 +92,7 @@ export function MotionAtmosphere() {
       }
     }
     start()
-    media.addEventListener('change', start)
-    return () => { stop(); media.removeEventListener('change', start) }
-  }, [])
+    return stop
+  }, [reduced])
   return <div ref={field} className="ambient-field" aria-hidden="true"><div className="ambient-grid" /><div className="ambient-dust" /></div>
 }

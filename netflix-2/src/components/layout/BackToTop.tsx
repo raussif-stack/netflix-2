@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useMotionPreference } from '@/app/providers/MotionPreferenceProvider'
 
 export function BackToTop() {
+  const { reduced } = useMotionPreference()
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     let frame = 0
@@ -19,7 +21,6 @@ export function BackToTop() {
   if (!visible) return null
   function returnToTop() {
     document.querySelector<HTMLElement>('.header-brand')?.focus({ preventScroll: true })
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
   }
   return <button type="button" className="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo" onClick={returnToTop}>

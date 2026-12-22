@@ -83,11 +83,7 @@
 @keyframes episode-caption { 0%, 8% { opacity: 0; } 23%, 92% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes episode-scene { 0% { opacity: .2; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes episode-orbit { from { opacity: 0; transform: scale(.9) rotate(-8deg); } 30%, 80% { opacity: .35; } to { opacity: 0; transform: scale(1.04) rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .episode-intro-scene, .episode-intro-scene::before, .episode-intro-scene::after, .episode-intro-orbit, .episode-intro-lockup .brand-letter,
-  .episode-intro-lockup .brand-letter-fill, .episode-intro-lockup .brand-letter::after,
-  .episode-intro-prefix, .episode-intro-caption { animation: none !important; }
-  .episode-intro-lockup .brand-letter { clip-path: none; }
-  .episode-intro-lockup .brand-letter-fill, .episode-intro-prefix, .episode-intro-caption { opacity: 1; }
-  .episode-intro-lockup .brand-letter::after { display: none; }
-}
+:root[data-motion="reduced"] .episode-intro-scene, :root[data-motion="reduced"] .episode-intro-scene::before, :root[data-motion="reduced"] .episode-intro-scene::after, :root[data-motion="reduced"] .episode-intro-orbit, :root[data-motion="reduced"] .episode-intro-lockup .brand-letter, :root[data-motion="reduced"] .episode-intro-lockup .brand-letter-fill, :root[data-motion="reduced"] .episode-intro-lockup .brand-letter::after, :root[data-motion="reduced"] .episode-intro-prefix, :root[data-motion="reduced"] .episode-intro-caption { animation: none !important; }
+:root[data-motion="reduced"] .episode-intro-lockup .brand-letter { clip-path: none; }
+:root[data-motion="reduced"] .episode-intro-lockup .brand-letter-fill, :root[data-motion="reduced"] .episode-intro-prefix, :root[data-motion="reduced"] .episode-intro-caption { opacity: 1; }
+:root[data-motion="reduced"] .episode-intro-lockup .brand-letter::after { display: none; }

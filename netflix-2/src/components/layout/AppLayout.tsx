@@ -8,10 +8,12 @@ import { useAuth } from '@/app/providers/AuthProvider'
 import { useActivity } from '@/app/providers/ActivityProvider'
 import { StudioIcon } from '@/components/common/StudioIcon'
 import { MotionAtmosphere } from '@/components/animations/MotionAtmosphere'
+import { useMotionPreference } from '@/app/providers/MotionPreferenceProvider'
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme()
   const { user, admin } = useAuth()
+  const { reduced, setPreference } = useMotionPreference()
   const { error, dismissError, ready } = useActivity()
   const navigate = useNavigate()
   const location = useLocation()
@@ -37,6 +39,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <button aria-label="Pesquisar" type="submit"><StudioIcon name="search" size={19} /></button>
       </form>
       <div className="header-actions">
+        <button className="icon-button motion-toggle" type="button" aria-pressed={!reduced}
+          aria-label={reduced ? 'Ativar animações' : 'Reduzir animações'}
+          title={reduced ? 'Ativar animações' : 'Reduzir animações'}
+          onClick={() => setPreference(reduced ? 'full' : 'reduced')}>
+          <StudioIcon name={reduced ? 'play' : 'spark'} size={19} />
+        </button>
         <button className="icon-button" type="button" onClick={toggleTheme} disabled={!ready} aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}><StudioIcon name={theme === 'dark' ? 'moon' : 'sun'} size={19} /></button>
         <Link className="account-link" to={user ? '/perfil' : '/login'}><StudioIcon name="user" size={18} />{user ? 'Perfil' : 'Entrar'}</Link>
         {admin && <Link to="/admin">Admin</Link>}

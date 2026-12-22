@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { useMotionPreference } from '@/app/providers/MotionPreferenceProvider'
 import { assetUrl } from '@/services/catalog/repository'
 import { useActivity } from '@/app/providers/ActivityProvider'
 import type { Series } from '@/types/domain'
@@ -9,7 +10,7 @@ export function SeriesCard({ series }: { series: Series }) {
   const { activity, toggleFavorite, ready } = useActivity()
   const saved = activity.favorites.includes(series.id)
   const count = series.seasons.reduce((n,t) => n + t.episodes.length, 0)
-  const reduced = useReducedMotion()
+  const { reduced } = useMotionPreference()
   const neon = useNeonBorder<HTMLElement>()
   return <motion.article ref={neon.ref} className="series-card neon-border" data-neon-active={neon.visible}
     variants={{ hidden: { opacity: reduced ? 1 : 0, y: reduced ? 0 : 18 }, visible: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : .55, ease: [.22, 1, .36, 1] } } }}

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useMotionPreference } from '@/app/providers/MotionPreferenceProvider'
 import { StudioIcon } from '@/components/common/StudioIcon'
 
 export function Carousel({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   const viewport = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
+  const { reduced } = useMotionPreference()
   const [edges, setEdges] = useState({ before: false, after: false })
   const update = useCallback(() => {
     const el = viewport.current

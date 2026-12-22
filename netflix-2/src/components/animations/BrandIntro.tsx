@@ -2,11 +2,13 @@ import { createPortal } from 'react-dom'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { BrandWordmark } from '@/components/common/BrandWordmark'
+import { useMotionPreference } from '@/app/providers/MotionPreferenceProvider'
 
 export function BrandIntro({ onComplete }: { onComplete: () => void }) {
   const element = useRef<HTMLDivElement>(null)
+  const { reduced } = useMotionPreference()
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reduced) {
       onComplete()
       return
     }
@@ -19,7 +21,7 @@ export function BrandIntro({ onComplete }: { onComplete: () => void }) {
         .to(element.current, { opacity: 0, duration: .22 }, '+=.08')
     }, element)
     return () => context.revert()
-  }, [onComplete])
+  }, [onComplete, reduced])
   return createPortal(<div ref={element} className="brand-intro" aria-hidden="true">
     <svg className="intro-orbit" viewBox="0 0 400 400" fill="none">
       <circle cx="200" cy="200" r="175" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />

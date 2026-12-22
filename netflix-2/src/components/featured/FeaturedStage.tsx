@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useMotionPreference } from '@/app/providers/MotionPreferenceProvider'
 import { StudioIcon } from '@/components/common/StudioIcon'
 import { assetUrl } from '@/services/catalog/repository'
 import type { Series } from '@/types/domain'
@@ -13,7 +14,7 @@ export function FeaturedStage({ series }: { series: Series[] }) {
   const [focused, setFocused] = useState(false)
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [interaction, setInteraction] = useState(0)
-  const reduced = useReducedMotion()
+  const { reduced } = useMotionPreference()
   const neon = useNeonBorder<HTMLDivElement>()
   const index = Math.max(0, selected ? series.findIndex(s => s.id === selected) : preferred)
   const item = series[index] || series[0]
