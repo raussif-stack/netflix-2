@@ -1,44 +1,36 @@
-# Relatório de implementação
+# Auditoria final
 
-## Entregas
+## Situação
 
-| Fase | Estado | Evidência |
-|---|---|---|
-| 1–2. Auditoria e arquitetura | Concluídas | Inspeção da origem e planejamento aprovado |
-| 3. Fundação | Validada localmente | TypeScript e build Vite |
-| 4. Catálogo | Migrado e conferido | 4 séries, 4 temporadas, 258 episódios, 257 IDs únicos; leitura pública no Supabase |
-| 5. Interface | Validada localmente | Navegação, busca, filtros, temas e favoritos |
-| 6. Séries e player | Validação parcial | Rotas, indisponibilidade e eventos de progresso com API simulada |
-| 7. Animações | Validada visualmente | Motion, GSAP, tema reduzido e capturas desktop e celular |
-| 8. Contas e dados | Implementados | Usuário confirmou cadastro, recuperação e envio de foto; RLS testado localmente |
-| 9. Administração | Validação parcial | RLS local para usuário comum e administrador |
-| 10. PWA | Validada localmente | Abertura de rota offline em Chromium |
-| 11. Auditoria | Concluída no ambiente disponível | Build, 14 testes unitários, banco e 8 testes de navegador aprovados |
+| Fase | Resultado |
+|---|---|
+| 1–3 · Auditoria, arquitetura e fundação | Concluídas, com build TypeScript e Vite aprovado. |
+| 4 · Catálogo | 4 séries, 4 temporadas e 258 episódios migrados. O catálogo foi comparado à origem em teste de banco. Há 257 IDs únicos e um episódio sem vídeo. |
+| 5–7 · Interface, player e animações | Implementados. Navegação, pesquisa, destaque, temas e responsividade cobertos por testes. |
+| 8 · Contas e dados | Cadastro, recuperação e foto confirmados pelo usuário no ambiente local. Políticas de isolamento verificadas em PostgreSQL local. |
+| 9 · Administração | CRUD implementado com autorização no banco e confirmação de exclusão. Operações com conta administrativa real ainda não verificadas. |
+| 10 · PWA | Instalação e cache implementados. Abertura offline verificada no navegador local e no domínio publicado. Atualização de instalações antigas em dispositivos físicos ainda não verificada. |
+| 11 · Auditoria | Build, testes automatizados e verificações de produção executados. Pendências de contas e dispositivos descritas abaixo. |
 
-## Verificações
+## Verificações executadas
 
-- `npm run build` compila a aplicação.
-- `npm test` verifica catálogo, pesquisa, navegação, dados locais e formulários de conta com cliente simulado.
-- `npm run test:db` executa a migração e repete o seed em PostgreSQL via PGlite, compara os 258 episódios com a origem e verifica políticas RLS com uma implementação local de `auth.uid()`.
-- `npm run test:e2e` executa os cenários de navegador em desktop e celular.
-- O projeto original permanece na pasta pai.
+- `npm test` aprovou 14 testes unitários.
+- `npm run test:db` comparou os dados do catálogo, reaplicou o seed e verificou políticas RLS e de avatares em PostgreSQL local.
+- `npm run build` concluiu a compilação de produção.
+- `npm run test:e2e` mostrou 10 cenários aprovados em larguras de desktop e celular. O processo de encerramento do servidor de testes ficou pendente no Windows e foi interrompido após os resultados. O progresso do player usa API simulada nesses testes.
+- `npm run test:production` verificou o domínio publicado em Chromium, em 1440 e 390 pixels. Foram conferidos catálogo, busca, favoritos locais, login, bloqueio do painel para visitantes, rota offline e ausência de erros de console antes do teste offline.
+- Um episódio em produção carregou o iframe do YouTube. A reprodução completa e a disponibilidade de todos os vídeos não foram verificadas.
+- As rotas de produção responderam com HTTP 200. O Supabase Auth está configurado para o domínio publicado e mantém os redirecionamentos locais.
 
 ## Pendências de ambiente
 
-O projeto Supabase foi conectado. A migração e o catálogo foram aplicados no banco de destino. A API pública confirmou 4 séries, 4 temporadas e 258 episódios. As 10 tabelas estão com RLS habilitado. Os redirecionamentos locais `/perfil` e `/redefinir-senha` em `http://localhost:5173` foram adicionados e conferidos no Auth.
+- Confirmar cadastro e recuperação por e-mail no domínio de produção com uma conta real.
+- Conferir favoritos e progresso entre dois dispositivos autenticados.
+- Validar operações de administração com uma conta autorizada no Supabase. Nenhuma permissão administrativa foi concedida durante a auditoria.
+- Confirmar atualização de PWAs legados instalados no Android e no PC.
+- Verificar reprodução efetiva de vídeos em dispositivos reais. O YouTube pode restringir incorporações.
+- A indexação de metadados por buscadores depende do suporte à execução de JavaScript.
 
-O usuário confirmou que cadastro, recuperação de senha e envio de foto funcionaram. A seleção de fotos do dispositivo inclui prévia e armazenamento privado. A migração `002_private_avatars.sql` foi aplicada ao Supabase. A consulta confirmou o bucket privado, o limite de 5 MB e as três políticas de acesso.
+## Reproduzir a verificação de produção
 
-O painel administrativo também permite excluir temporadas e episódios com confirmação. Operações administrativas com uma sessão autorizada ainda não foram testadas no Supabase real.
-
-Na auditoria final foram corrigidos o carregamento de dados entre sessões, a tentativa de recarregar a API do YouTube e o retorno de miniaturas indisponíveis. Os testes locais de RLS cobrem isolamento de favoritos, histórico, progresso, perfil, preferências e fotos.
-
-Sincronização entre dispositivos e administração com sessões reais permanecem pendentes de verificação. As políticas foram exercitadas em PostgreSQL local com usuários simulados. URLs de produção deverão ser configuradas quando houver um domínio de publicação.
-
-A reprodução real depende da disponibilidade e da permissão de incorporação de cada vídeo no YouTube. Os testes automatizados usam eventos simulados da API do player. O episódio 245 de A VIDA 2% permanece sem vídeo cadastrado.
-
-A instalação da PWA em dispositivos físicos, a atualização a partir do Service Worker legado em produção e a indexação por buscadores permanecem sujeitas a validação no ambiente de publicação.
-
-## Operação
-
-Consulte o README para configuração, execução, migrações e publicação. A aplicação pressupõe hospedagem na raiz do domínio. O catálogo público remoto pode ser reutilizado offline após uma carga bem-sucedida. Alterações de conta exigem conexão.
+Instale o Chromium do Playwright com `npx playwright install chromium` e execute `npm run test:production`. A variável `AUDIT_URL` permite selecionar outro domínio. O teste usa um contexto de navegador isolado e não cria contas nem altera dados remotos.

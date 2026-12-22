@@ -11,6 +11,7 @@
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:production": "node scripts/audit-production.mjs",
     "build:e2e": "vite build --mode e2e",
     "catalog:import": "node scripts/import-catalog.mjs",
     "test:db": "node scripts/test-database.mjs"
