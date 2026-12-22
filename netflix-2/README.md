@@ -31,6 +31,7 @@ npm run preview
 4. Configure as URLs permitidas do Auth para o endereço local e de produção, incluindo `/perfil` e `/redefinir-senha`.
 5. Para autorizar um administrador, insira o UUID do usuário em `public.user_roles` com a função `admin` por uma conexão administrativa ao banco. Usuários comuns não possuem permissão de escrita nessa tabela.
 6. Para habilitar fotos de perfil do dispositivo, aplique `supabase/migrations/002_private_avatars.sql` depois da migração inicial. Ela cria o bucket privado `avatars` e as políticas de acesso por usuário. A interface aceita JPG, PNG e WebP de até 5 MB e gera uma prévia antes de salvar.
+7. Para enviar banners e capas pelo painel, aplique `supabase/migrations/003_catalog_images.sql`. O bucket `catalog-images` serve as imagens públicas do catálogo. Somente administradores podem enviar ou remover arquivos. O limite é de 5 MB por imagem JPG, PNG ou WebP.
 
 Os links de fotos privadas são temporários. O aplicativo guarda o caminho do arquivo e solicita um novo link ao abrir o perfil. Fotos antigas cadastradas por URL continuam disponíveis.
 

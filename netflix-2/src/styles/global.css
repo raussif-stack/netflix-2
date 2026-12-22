@@ -198,3 +198,7 @@ progress { width: min(100%, 15rem); accent-color: var(--accent-solid); }
 .avatar-picker label { width: 100%; }
 .avatar-picker small { color: var(--muted); }
 .avatar-preview { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.catalog-image-picker { display: grid; justify-items: start; gap: .6rem; padding: .8rem; border: 1px solid var(--border); border-radius: .6rem; }
+.catalog-image-picker label { width: 100%; }
+.catalog-image-picker img { width: min(100%, 18rem); max-height: 10rem; object-fit: contain; border-radius: .4rem; }
+.catalog-image-picker small { color: var(--muted); }
