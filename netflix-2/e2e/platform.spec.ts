@@ -1,5 +1,25 @@
 import { test, expect } from '@playwright/test'
 
+test('destaque avança a cada dez segundos e reinicia o ciclo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.clock.install()
+  await page.goto('/')
+  const stage = page.locator('.stage-frame')
+  await expect(stage).toHaveAttribute('data-neon-active', 'true')
+  const selected = page.locator('.stage-tab[aria-pressed="true"]')
+  const first = await selected.getAttribute('aria-label')
+  const total = await page.locator('.stage-tab').count()
+  for (let i = 0; i < total; i++) {
+    const previous = await selected.getAttribute('aria-label')
+    await page.clock.fastForward(10000)
+    await expect(selected).not.toHaveAttribute('aria-label', previous || '')
+  }
+  await expect(selected).toHaveAttribute('aria-label', first || '')
+  await page.getByRole('button', { name: 'Pausar alternância automática' }).click()
+  await page.clock.fastForward(20000)
+  await expect(selected).toHaveAttribute('aria-label', first || '')
+})
+
 test('episódios revelam ao navegar no carrossel ou rolar no celular', async ({ page }) => {
   await page.goto('/serie/vida-2')
   const carousel = page.getByRole('region', { name: 'Episódios da temporada' })

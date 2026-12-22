@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { StudioIcon } from '@/components/common/StudioIcon'
@@ -9,17 +9,35 @@ import { useNeonBorder } from '@/components/common/useNeonBorder'
 export function FeaturedStage({ series }: { series: Series[] }) {
   const preferred = series.findIndex(s => s.featured)
   const [selected, setSelected] = useState<string | null>(null)
+  const [playing, setPlaying] = useState<boolean | null>(null)
+  const [focused, setFocused] = useState(false)
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden)
+  const [interaction, setInteraction] = useState(0)
   const reduced = useReducedMotion()
   const neon = useNeonBorder<HTMLDivElement>()
   const index = Math.max(0, selected ? series.findIndex(s => s.id === selected) : preferred)
   const item = series[index] || series[0]
+  const autoplay = playing ?? !reduced
+  useEffect(() => {
+    const update = () => setPageVisible(!document.hidden)
+    document.addEventListener('visibilitychange', update)
+    return () => document.removeEventListener('visibilitychange', update)
+  }, [])
+  useEffect(() => {
+    if (!autoplay || !pageVisible || !neon.visible || focused || series.length < 2) return
+    const timer = window.setTimeout(() => setSelected(series[(index + 1) % series.length].id), 10000)
+    return () => window.clearTimeout(timer)
+  }, [autoplay, pageVisible, neon.visible, focused, series, index, interaction])
   if (!item) return null
   const count = item.seasons.reduce((n, season) => n + season.episodes.length, 0)
   function step(direction: number) {
     setSelected(series[(index + direction + series.length) % series.length].id)
+    setInteraction(n => n + 1)
   }
   return <section className="featured-stage" aria-label="Séries em destaque">
-    <motion.div ref={neon.ref} className="stage-frame neon-border" data-neon-active={neon.visible} initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }}
+    <motion.div ref={neon.ref} className="stage-frame neon-border" data-neon-active={neon.visible}
+      onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false) }}
+      initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : .65, ease: [.22, 1, .36, 1] }}>
       <AnimatePresence initial={false}>
         <motion.div className="stage-art" key={item.id}
@@ -50,11 +68,16 @@ export function FeaturedStage({ series }: { series: Series[] }) {
     <div className="stage-controls">
       <div className="stage-tabs" aria-label="Escolher série em destaque">
         {series.map((s, i) => <button key={s.id} type="button" className="stage-tab"
-          aria-label={'Destacar ' + s.title} aria-pressed={index === i} onClick={() => setSelected(s.id)}>
+          aria-label={'Destacar ' + s.title} aria-pressed={index === i} onClick={() => { setSelected(s.id); setInteraction(n => n + 1) }}>
           <span className="stage-tab-line" /><span className="stage-tab-name">{s.title}</span>
         </button>)}
       </div>
       {series.length > 1 && <div className="stage-arrows">
+        <button type="button" aria-label={autoplay ? 'Pausar alternância automática' : 'Iniciar alternância automática'}
+          title={autoplay ? 'Pausar alternância' : 'Iniciar alternância'} onClick={() => setPlaying(!autoplay)}>
+          {autoplay ? <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" /></svg> :
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>}
+        </button>
         <button type="button" aria-label="Série anterior em destaque" onClick={() => step(-1)}><StudioIcon name="arrow-left" /></button>
         <button type="button" aria-label="Próxima série em destaque" onClick={() => step(1)}><StudioIcon name="arrow-right" /></button>
       </div>}
