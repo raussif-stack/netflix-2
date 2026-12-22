@@ -1,9 +1,9 @@
 import { useState, useCallback } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { useCatalog } from '@/app/providers/CatalogProvider'
 import { useActivity } from '@/app/providers/ActivityProvider'
 import { SeriesCard } from '@/components/cards/SeriesCard'
-import { assetUrl } from '@/services/catalog/repository'
+import { ContinueCard } from '@/components/cards/ContinueCard'
 import { Carousel } from '@/components/common/Carousel'
 import { findEpisode } from '@/types/domain'
 import { BrandIntro } from '@/components/animations/BrandIntro'
@@ -31,15 +31,8 @@ export default function Home() {
     <div className="content-wrap">
       {continuing.length > 0 && <section className="section">
         <div className="section-heading"><h2>Continuar assistindo</h2></div>
-        <Carousel label="Continuar assistindo" className="continue-carousel">{continuing.map(item => item && <Link className="continue-card" key={item.episode.id}
-          to={'/assistir/' + encodeURIComponent(item.series.id) + '/' + encodeURIComponent(item.episode.id)}>
-          <div className="continue-art"><img loading="lazy" alt="" src={item.episode.youtubeId ? 'https://i.ytimg.com/vi/' + item.episode.youtubeId + '/hqdefault.jpg' : assetUrl(item.series.poster)}
-            onError={e => { if (!e.currentTarget.dataset.fallback) { e.currentTarget.dataset.fallback = '1'; e.currentTarget.src = assetUrl(item.series.poster) } }} />
-            <progress value={activity.progress[item.episode.id].seconds} max={activity.progress[item.episode.id].duration || 1} aria-label="Progresso do episódio" />
-          </div>
-          <strong>{item.series.title}</strong><span>{item.episode.customTitle || item.episode.title}</span>
-          <small>{activity.progress[item.episode.id]?.seconds ? 'Retomar reprodução' : 'Abrir episódio'} →</small>
-        </Link>)}</Carousel>
+        <Carousel label="Continuar assistindo" className="continue-carousel">{continuing.map(item => item &&
+          <ContinueCard key={item.episode.id} episode={item.episode} series={item.series} progress={activity.progress[item.episode.id]} />)}</Carousel>
       </section>}
       <section className="section" id="catalogo">
         <div className="section-heading"><div><p className="eyebrow">BIBLIOTECA</p><h2>Explore o catálogo</h2></div><span className="section-count">{String(series.length).padStart(2, '0')} séries</span></div>

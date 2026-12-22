@@ -1,5 +1,23 @@
 import { test, expect } from '@playwright/test'
 
+test('histórico mostra grade e ação de assistir novamente', async ({ page }) => {
+  await page.addInitScript(() => {
+    const id = 'vida-2:1:001', now = new Date().toISOString()
+    localStorage.setItem('netflix2-activity-v2', JSON.stringify({ favorites: [], episodeFavorites: [],
+      history: [{ episodeId: id, lastAccessed: now }],
+      progress: { [id]: { episodeId: id, seconds: 30, duration: 120, completed: false, updatedAt: now } },
+      preferences: { theme: 'dark', autoplay: false } }))
+  })
+  await page.goto('/')
+  await expect(page.locator('.continue-card.neon-border')).toHaveCount(1)
+  await page.getByRole('link', { name: 'Histórico' }).click()
+  await expect(page.getByRole('link', { name: /Assistir novamente:/ })).toBeVisible()
+  const columns = await page.locator('.history-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+  expect(columns).toBe((page.viewportSize()?.width || 0) <= 800 ? 2 : 4)
+  await page.getByRole('link', { name: /Assistir novamente:/ }).click()
+  await expect(page).toHaveURL(/\/assistir\/vida-2\//)
+})
+
 test('destaque avança a cada dez segundos e reinicia o ciclo', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.clock.install()

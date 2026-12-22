@@ -4,6 +4,7 @@ import { useCatalog } from '@/app/providers/CatalogProvider'
 import { useActivity } from '@/app/providers/ActivityProvider'
 import { SeriesCard } from '@/components/cards/SeriesCard'
 import { EpisodeRow } from '@/components/cards/EpisodeRow'
+import { EpisodeCard } from '@/components/cards/EpisodeCard'
 import { findEpisode } from '@/types/domain'
 
 export default function Library({ mode }: { mode: 'favorites' | 'history' }) {
@@ -25,10 +26,10 @@ export default function Library({ mode }: { mode: 'favorites' | 'history' }) {
         <p>Nenhum episódio salvo. <Link to="/">Explorar catálogo</Link></p>}
     </> : activity.history.length ? <>
       <button className="button secondary" onClick={() => { if (window.confirm('Limpar o histórico de acessos? O progresso será mantido.')) clearHistory() }}>Limpar histórico</button>
-      <div className="result-list">{activity.history.map(h => {
+      <div className="history-grid">{activity.history.map(h => {
         const item = findEpisode(series, h.episodeId)
-        return item && <article key={h.episodeId}><p className="eyebrow">{item.series.title} · {new Date(h.lastAccessed).toLocaleDateString('pt-BR')}</p>
-          <Link to={'/assistir/' + encodeURIComponent(item.series.id) + '/' + encodeURIComponent(item.episode.id)}>{item.episode.customTitle || item.episode.title} →</Link></article>
+        return item && <EpisodeCard key={h.episodeId} episode={item.episode} seriesId={item.series.id}
+          fallback={item.series.posterFallback || item.series.poster} history={{ seriesTitle: item.series.title, date: h.lastAccessed }} />
       })}</div>
     </> : <p>Nenhum episódio no histórico. <Link to="/">Explorar catálogo</Link></p>}
   </div>

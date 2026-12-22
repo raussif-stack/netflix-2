@@ -221,6 +221,18 @@ body {
 .continue-art progress::-webkit-progress-value { background: var(--accent); }
 .continue-art progress::-moz-progress-bar { background: var(--accent); }
 .continue-card:hover { border-color: var(--accent); }
+.continue-card.neon-border { padding: .65rem; }
+.continue-card.neon-border::after { opacity: .85; }
+.history-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 1.5vw, 1.5rem); margin-top: 1.25rem; }
+.history-card .episode-card-art img { opacity: .52; }
+.history-card .episode-card-art::after { content: ''; position: absolute; inset: 0; background: rgba(8,8,16,.18); pointer-events: none; }
+.history-watch {
+  position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--accent-solid); color: #fff; border: 1px solid rgba(255,255,255,.22);
+  padding: .55rem .8rem; border-radius: .5rem; white-space: nowrap; font-size: .8rem; font-weight: 750;
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+}
+.history-card .episode-card-link:hover .history-watch, .history-card .episode-card-link:focus-visible .history-watch { background: #bd1030; }
 .episode-carousel .carousel-track > .episode-card { width: clamp(17rem, 25vw, 22rem); }
 .episode-card {
   position: relative; display: flex; flex-direction: column; gap: .55rem;
@@ -245,6 +257,9 @@ body {
   .continue-carousel .carousel-track > .continue-card { width: min(78vw, 19rem); }
 }
 @media (max-width: 800px) {
+  .history-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .history-card { padding: .5rem; }
+  .history-watch { font-size: clamp(.6rem, 2.5vw, .8rem); padding: .4rem .45rem; }
   .episode-carousel .carousel-controls { display: none; }
   .episode-carousel .carousel-viewport { overflow: visible; scroll-snap-type: none; }
   .episode-carousel .carousel-track { display: grid; width: 100%; gap: .8rem; padding: .75rem .25rem 1rem; }
