@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { useTheme } from '@/app/providers/ThemeProvider'
 import { useAuth } from '@/app/providers/AuthProvider'
 import { useActivity } from '@/app/providers/ActivityProvider'
+import { StudioIcon } from '@/components/common/StudioIcon'
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme()
@@ -21,7 +22,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   return <>
     <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header className="site-header">
-      <Link className="brand" to="/" aria-label="NETFLIX 2% — início">NETFLIX <span>2%</span></Link>
+      <Link className="brand header-brand" to="/" aria-label="NETFLIX 2% — início"><i className="brand-mark" aria-hidden="true" /> <span className="brand-word">NETFLIX <b>2%</b></span></Link>
       <nav aria-label="Navegação principal">
         <NavLink to="/" end>Início</NavLink>
         <NavLink to="/minha-lista">Minha lista</NavLink>
@@ -30,11 +31,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <form className="search-box" role="search" onSubmit={search} key={location.pathname + location.search}>
         <label className="sr-only" htmlFor="site-search">Pesquisar séries e episódios</label>
         <input id="site-search" name="q" type="search" placeholder="Pesquisar" defaultValue={location.pathname === '/buscar' ? new URLSearchParams(location.search).get('q') || '' : ''} />
-        <button aria-label="Pesquisar" type="submit">⌕</button>
+        <button aria-label="Pesquisar" type="submit"><StudioIcon name="search" size={19} /></button>
       </form>
       <div className="header-actions">
-        <button className="icon-button" type="button" onClick={toggleTheme} disabled={!ready} aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}>{theme === 'dark' ? '☾' : '☀'}</button>
-        <Link className="account-link" to={user ? '/perfil' : '/login'}>{user ? 'Perfil' : 'Entrar'}</Link>
+        <button className="icon-button" type="button" onClick={toggleTheme} disabled={!ready} aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}><StudioIcon name={theme === 'dark' ? 'moon' : 'sun'} size={19} /></button>
+        <Link className="account-link" to={user ? '/perfil' : '/login'}><StudioIcon name="user" size={18} />{user ? 'Perfil' : 'Entrar'}</Link>
         {admin && <Link to="/admin">Admin</Link>}
       </div>
     </header>

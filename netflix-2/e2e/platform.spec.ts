@@ -1,4 +1,13 @@
 import { test, expect } from '@playwright/test'
+
+test('seleção do destaque atualiza a série e o link', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Destacar A VOZ DOS 2%' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A VOZ DOS 2%')
+  await expect(page.getByRole('link', { name: 'Explorar série' })).toHaveAttribute('href', '/serie/voz-dos-2')
+  await page.getByRole('button', { name: 'Próxima série em destaque' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('LIVES 2%')
+})
 test('catálogo, busca, favoritos e tema', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'A VIDA 2%' }).first()).toBeVisible()

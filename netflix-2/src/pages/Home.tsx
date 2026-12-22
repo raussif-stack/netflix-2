@@ -8,6 +8,7 @@ import { collections } from '@/features/catalog/collections'
 import { assetUrl } from '@/services/catalog/repository'
 import { findEpisode } from '@/types/domain'
 import { BrandIntro } from '@/components/animations/BrandIntro'
+import { FeaturedStage } from '@/components/featured/FeaturedStage'
 
 function showIntro() {
   try {
@@ -25,20 +26,11 @@ export default function Home() {
   const [intro, setIntro] = useState(showIntro)
   const complete = useCallback(() => setIntro(false), [])
   useEffect(() => { if (collection) document.getElementById('catalogo')?.scrollIntoView({ block: 'start' }) }, [collection])
-  const featured = series.find(s => s.featured) || series[0]
   const categories = [...new Set(series.map(s => s.category))]
   const continuing = activity.history.map(h => findEpisode(series, h.episodeId)).filter(x => x && Boolean(activity.progress[x.episode.id]?.seconds) && !activity.progress[x.episode.id]?.completed).slice(0, 4)
   return <>
     {intro && <BrandIntro onComplete={complete} />}
-    {featured && <section className="hero" style={{ backgroundImage: 'linear-gradient(90deg, rgba(10,10,14,.99), rgba(10,10,14,.91) 30%, rgba(10,10,14,.38) 58%, rgba(10,10,14,.08) 80%), linear-gradient(0deg, rgba(10,10,14,.7), transparent 45%), url("' + assetUrl(featured.banner) + '")' }}>
-      <motion.div className="hero-content" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
-        <p className="eyebrow">SÉRIE EM DESTAQUE</p>
-        <h1>{featured.title}</h1>
-        <p className="hero-category">{featured.category}</p>
-        <p>{featured.description}</p>
-        <Link className="button primary" to={'/serie/' + encodeURIComponent(featured.id)}>Explorar série <span aria-hidden="true">→</span></Link>
-      </motion.div>
-    </section>}
+    <FeaturedStage series={series} />
     <div className="content-wrap">
       {continuing.length > 0 && <section className="section">
         <div className="section-heading"><h2>Continuar assistindo</h2></div>
@@ -49,11 +41,14 @@ export default function Home() {
         </Link>)}</div>
       </section>}
       <section className="section" id="catalogo">
-        <div className="section-heading"><div><p className="eyebrow">BIBLIOTECA</p><h2>Explore o catálogo</h2></div><span className="muted">{series.length} séries</span></div>
+        <div className="section-heading"><div><p className="eyebrow">BIBLIOTECA</p><h2>Explore o catálogo</h2></div><span className="section-count">{String(series.length).padStart(2, '0')} séries</span></div>
         <div className="filters" aria-label="Filtrar por categoria">
           {['', ...categories].map(c => <button key={c} aria-pressed={!collection && category === c} onClick={() => setParams(c ? { categoria: c } : {})}>{c || 'Todas'}</button>)}
         </div>
-        <div className="series-grid">{series.filter(s => (!category || s.category === category) && (!collection || collection.categories.includes(s.category))).map(s => <SeriesCard key={s.id} series={s} />)}</div>
+        <motion.div className="series-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .08 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: .065 } } }}>
+          {series.filter(s => (!category || s.category === category) && (!collection || collection.categories.includes(s.category))).map(s => <SeriesCard key={s.id} series={s} />)}
+        </motion.div>
       </section>
       <section className="section collections-section">
         <div className="section-heading"><div><p className="eyebrow">EXPLORE POR ASSUNTO</p><h2>Coleções</h2></div></div>

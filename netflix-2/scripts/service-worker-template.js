@@ -1,14 +1,25 @@
 const CACHE = 'netflix2-react-__VERSION__'
 const PRECACHE = __PRECACHE__
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)))
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE)
+    await cache.addAll(PRECACHE)
+    const legacy = (await caches.keys()).some(key => /^netflix2-pwa-(shell|runtime)-/.test(key))
+    if (legacy) await self.skipWaiting()
+  })())
 })
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) {
-      if (key.startsWith('netflix2-react-') && key !== CACHE) await caches.delete(key)
+    const keys = await caches.keys()
+    const legacy = keys.some(key => /^netflix2-pwa-(shell|runtime)-/.test(key))
+    for (const key of keys) {
+      if ((key.startsWith('netflix2-react-') && key !== CACHE) || /^netflix2-pwa-(shell|runtime)-/.test(key)) await caches.delete(key)
     }
     await self.clients.claim()
+    if (legacy) {
+      const clients = await self.clients.matchAll({ type: 'window' })
+      await Promise.all(clients.map(client => client.navigate(client.url).catch(() => {})))
+    }
   })())
 })
 self.addEventListener('message', event => {

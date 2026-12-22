@@ -1,0 +1,61 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { StudioIcon } from '@/components/common/StudioIcon'
+import { assetUrl } from '@/services/catalog/repository'
+import type { Series } from '@/types/domain'
+
+export function FeaturedStage({ series }: { series: Series[] }) {
+  const preferred = series.findIndex(s => s.featured)
+  const [selected, setSelected] = useState<string | null>(null)
+  const reduced = useReducedMotion()
+  const index = Math.max(0, selected ? series.findIndex(s => s.id === selected) : preferred)
+  const item = series[index] || series[0]
+  if (!item) return null
+  const count = item.seasons.reduce((n, season) => n + season.episodes.length, 0)
+  function step(direction: number) {
+    setSelected(series[(index + direction + series.length) % series.length].id)
+  }
+  return <section className="featured-stage" aria-label="Séries em destaque">
+    <motion.div className="stage-frame" initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduced ? 0 : .65, ease: [.22, 1, .36, 1] }}>
+      <AnimatePresence initial={false}>
+        <motion.div className="stage-art" key={item.id}
+          initial={{ opacity: 0, scale: reduced ? 1 : 1.045 }} animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .65, ease: [.22, 1, .36, 1] }}>
+          <img src={assetUrl(item.banner)} alt="" fetchPriority={index === Math.max(0, preferred) ? 'high' : 'auto'} />
+        </motion.div>
+      </AnimatePresence>
+      <div className="stage-shade" aria-hidden="true" />
+      <div className="stage-grid" aria-hidden="true" />
+      <div className="stage-corner stage-corner-top" aria-hidden="true" />
+      <div className="stage-corner stage-corner-bottom" aria-hidden="true" />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div className="stage-content" key={item.id}
+          initial={{ opacity: 0, y: reduced ? 0 : 14 }} animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduced ? 0 : -8 }} transition={{ duration: reduced ? 0 : .25 }}>
+          <p className="stage-label"><span className="stage-signal" /> SÉRIE EM DESTAQUE</p>
+          <h1>{item.title}</h1>
+          <div className="stage-meta"><span>{item.category}</span><i /><span>{count} episódios</span></div>
+          <p className="stage-description">{item.description}</p>
+          <Link className="button primary stage-action" to={'/serie/' + encodeURIComponent(item.id)}>
+            Explorar série <StudioIcon name="arrow-right" size={18} />
+          </Link>
+        </motion.div>
+      </AnimatePresence>
+      <div className="stage-index" aria-hidden="true"><span>{String(index + 1).padStart(2, '0')}</span> / {String(series.length).padStart(2, '0')}</div>
+    </motion.div>
+    <div className="stage-controls">
+      <div className="stage-tabs" aria-label="Escolher série em destaque">
+        {series.map((s, i) => <button key={s.id} type="button" className="stage-tab"
+          aria-label={'Destacar ' + s.title} aria-pressed={index === i} onClick={() => setSelected(s.id)}>
+          <span className="stage-tab-line" /><span className="stage-tab-name">{s.title}</span>
+        </button>)}
+      </div>
+      {series.length > 1 && <div className="stage-arrows">
+        <button type="button" aria-label="Série anterior em destaque" onClick={() => step(-1)}><StudioIcon name="arrow-left" /></button>
+        <button type="button" aria-label="Próxima série em destaque" onClick={() => step(1)}><StudioIcon name="arrow-right" /></button>
+      </div>}
+    </div>
+  </section>
+}

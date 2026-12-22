@@ -1,26 +1,13 @@
 {
+  "framework": null,
+  "installCommand": "npm ci --prefix netflix-2",
+  "buildCommand": "npm run build --prefix netflix-2",
+  "outputDirectory": "netflix-2/dist",
+  "rewrites": [
+    { "source": "/((?!assets/|service-worker.js|manifest.webmanifest).*)", "destination": "/index.html" }
+  ],
   "headers": [
-    {
-      "source": "/manifest.webmanifest",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/manifest+json; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/service-worker.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    }
+    { "source": "/service-worker.js", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
   ]
 }
